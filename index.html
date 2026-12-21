@@ -402,119 +402,219 @@ It works with industrial clients in Spain, Portugal and Latin America.</p>
 
 
 <script>{
-  // Demostración: imita la edición de la ficha en el navegador. No guarda nada.
-  const largos = { descripcion: 700, que_ensena: 300 };
-  const textos = ['nombre', 'web', 'claim', 'descripcion', 'que_ensena', 'linkedin', 'instagram', 'x', 'correo', 'video'];
-  const limites = { nombre: 120, claim: 50 };
+  // Demostración: imita la ficha real en el navegador. No guarda nada: al recargar, vuelve a como estaba.
+  const OPCIONES = {"industria": [["telecomunicaciones", "Telecomunicaciones y Conectividad"], ["industria", "Industria y Manufactura"], ["movilidad", "Movilidad y Transporte"], ["retail-turismo", "Retail, Consumo y Turismo"], ["agro", "Agricultura y Tecnología Alimentaria"], ["salud", "Salud y Ciencias de la Vida"], ["medios", "Entretenimiento y Medios"], ["finanzas", "Finanzas e Inversión"], ["ciudades-energia", "Ciudades, Energía y Sostenibilidad"], ["sector-publico", "Sector Público e Instituciones"], ["otras-industrias", "Otras industrias"]], "tecnologia": [["conectividad", "Conectividad de Nueva Generación"], ["ia-datos", "Inteligencia Artificial, Datos y Analítica"], ["iot-robotica", "IoT, Robótica y Dispositivos Inteligentes"], ["nube-edge", "Computación en la Nube y Edge Computing"], ["inmersivas", "Tecnologías Inmersivas e Interactivas"], ["ciberseguridad", "Ciberseguridad y Confianza Digital"], ["semiconductores-cuantica", "Semiconductores y Computación Cuántica"], ["otras-tecnologias", "Otras tecnologías"]], "objetivo": [["clientes", "Clientes"], ["proveedores", "Proveedores"], ["socios", "Socios"], ["distribucion", "Distribución"], ["inversion", "Inversión"], ["innovacion-abierta", "Innovación abierta"], ["talento", "Talento"], ["tendencias", "Tendencias"]], "mercado": [["europa", "Europa"], ["norteamerica", "Norteamérica"], ["latinoamerica", "Latinoamérica"], ["asia-pacifico", "Asia-Pacífico"], ["oriente-medio-africa", "Oriente Medio y África"]], "organizacion_objetivo": [["operadoras", "Operadoras de telecomunicaciones"], ["grandes-empresas", "Grandes empresas"], ["pymes", "Pymes"], ["startups", "Startups"], ["administraciones", "Administraciones públicas"], ["integradores", "Integradores y consultoras"], ["distribuidores", "Distribuidores y canal"], ["inversores", "Inversores"], ["universidades", "Universidades y centros de I+D"]], "cargo_objetivo": [["alta-direccion", "Alta dirección (CEO, dirección general)"], ["tecnologia", "Tecnología (CTO, CIO)"], ["negocio-ventas", "Negocio y ventas"], ["compras", "Compras"], ["innovacion", "Innovación e I+D"], ["alianzas", "Alianzas y desarrollo de negocio"]]};
+  const CAMPOS = {
+    nombre: { tipo: 'texto', limite: 60 },
+    web: { tipo: 'url', limite: 120 },
+    claim: { tipo: 'texto', limite: 50, bilingue: true },
+    descripcion: { tipo: 'area', limite: 700, bilingue: true },
+    que_ensena: { tipo: 'area', limite: 200, bilingue: true },
+    linkedin: { tipo: 'url', limite: 120 },
+    instagram: { tipo: 'url', limite: 120 },
+    x: { tipo: 'url', limite: 120 },
+    correo: { tipo: 'correo', limite: 120 },
+    video: { tipo: 'url', limite: 300 },
+    cat_industria: { tipo: 'cat', familia: 'industria', limite: 3 },
+    cat_tecnologia: { tipo: 'cat', familia: 'tecnologia', limite: 3 },
+    cat_objetivo: { tipo: 'cat', familia: 'objetivo', limite: 3 },
+    cat_mercado: { tipo: 'cat', familia: 'mercado', limite: 3 },
+    cat_organizacion_objetivo: { tipo: 'cat', familia: 'organizacion_objetivo', limite: 3 },
+    cat_cargo_objetivo: { tipo: 'cat', familia: 'cargo_objetivo', limite: 3 }
+  };
+  const AYUDA_EN = 'Texto en inglés para la versión internacional de la web. Ya está traducido: puedes corregirlo, pero no es obligatorio.';
+  let abierto = null;
 
-  function aviso(fila, texto) {
+  const el = (tag, attrs = {}, ...hijos) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === 'text') n.textContent = v; else n.setAttribute(k, v);
+    }
+    hijos.forEach(h => h && n.append(h));
+    return n;
+  };
+
+  function nota(fila, texto) {
     let n = fila.querySelector('.demo-nota');
     if (!n) {
-      n = document.createElement('p');
-      n.className = 'demo-nota';
-      n.setAttribute('role', 'status');
+      n = el('p', { class: 'demo-nota', role: 'status' });
       n.style.cssText = 'margin:10px 0 0;padding:10px 12px;border-radius:6px;background:#fff3f6;color:#1d1d1b;font:400 14px/1.45 "Open Sans",sans-serif;border-left:4px solid #d50037';
       fila.children[1].appendChild(n);
     }
     n.textContent = texto;
   }
 
-  function editar(boton) {
-    const clave = (boton.getAttribute('wire:click').match(/editar\('([^']+)'\)/) || [])[1];
-    const fila = boton.closest('.fila');
-    if (!clave || !fila) return;
-    if (!textos.includes(clave)) {
-      aviso(fila, clave.startsWith('cat_')
-        ? 'En la ficha real, aquí se abre la lista de opciones para marcar. En esta demostración no se puede cambiar.'
-        : 'En la ficha real, aquí se sube el archivo (logo o dossier). En esta demostración no se puede subir.');
-      return;
+  function marcarGuardado(fila) {
+    const chip = fila.querySelector('.chip');
+    if (chip) { chip.textContent = 'GUARDADO'; chip.className = 'chip'; chip.style.cssText = 'background:#e6f4ea;color:#14532d'; }
+    else {
+      const c = el('span', { class: 'chip', text: 'GUARDADO' });
+      c.style.cssText = 'background:#e6f4ea;color:#14532d';
+      fila.querySelector('.acciones').prepend(c);
     }
-    if (fila.querySelector('.demo-editor')) return;
-    const celda = fila.children[1];
-    const valor = celda.querySelector('.valor');
-    // En los campos en dos idiomas se edita el español y el inglés se deja como está.
-    const etiquetas = valor ? valor.querySelectorAll('.idioma') : [];
-    const nodosEs = [];
-    if (etiquetas.length) {
-      for (let n = etiquetas[0].nextSibling; n && !(n.nodeType === 1 && n.classList.contains('idioma')); n = n.nextSibling) nodosEs.push(n);
-    }
-    const actual = etiquetas.length ? nodosEs.map(n => n.textContent).join('').trim() : (valor ? valor.textContent.trim() : '');
-    const caja = document.createElement('div');
-    caja.className = 'demo-editor';
-    const largo = largos[clave];
-    const campo = document.createElement(largo ? 'textarea' : 'input');
-    campo.value = actual;
-    campo.setAttribute('aria-labelledby', 'lbl-' + clave);
-    campo.style.cssText = 'width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #8a8a88;border-radius:6px;font:400 16px/1.5 "Open Sans",sans-serif;' + (largo ? 'min-height:160px' : '');
-    const max = largo || limites[clave];
-    if (max) campo.maxLength = max;
-    const cuenta = document.createElement('p');
-    cuenta.style.cssText = 'margin:6px 0 0;font:400 13px "Open Sans",sans-serif;opacity:.8';
-    const contar = () => { cuenta.textContent = max ? campo.value.length + ' / ' + max + ' caracteres' : ''; };
-    campo.addEventListener('input', contar);
-    contar();
-    const botones = document.createElement('div');
-    botones.style.cssText = 'display:flex;gap:10px;margin-top:10px;flex-wrap:wrap';
-    const guardar = document.createElement('button');
-    guardar.type = 'button'; guardar.className = 'btn'; guardar.textContent = 'Guardar';
-    const cancelar = document.createElement('button');
-    cancelar.type = 'button'; cancelar.className = 'btn-editar'; cancelar.textContent = 'Cancelar';
-    cancelar.style.cssText = 'color:inherit;border-color:currentColor';
-    botones.append(guardar, cancelar);
-    caja.append(campo, cuenta, botones);
-    const antes = [...celda.childNodes];
-    antes.forEach(n => n.nodeType === 1 && (n.style.display = 'none'));
-    celda.appendChild(caja);
-    boton.style.display = 'none';
-    campo.focus();
-    const cerrar = () => {
-      caja.remove();
-      antes.forEach(n => n.nodeType === 1 && (n.style.display = ''));
-      boton.style.display = '';
-      boton.focus();
-    };
-    cancelar.addEventListener('click', cerrar);
-    campo.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
-    guardar.addEventListener('click', () => {
-      const nuevo = campo.value.trim();
-      if (etiquetas.length) {
-        nodosEs.forEach(n => n.remove());
-        etiquetas[0].after(document.createTextNode(nuevo));
-      } else if (valor) valor.textContent = nuevo;
-      else {
-        const p = document.createElement('p');
-        p.className = 'valor';
-        p.textContent = nuevo;
-        celda.prepend(p);
-      }
-      const chip = fila.querySelector('.chip');
-      if (chip) { chip.textContent = 'GUARDADO'; chip.className = 'chip'; chip.style.cssText = 'background:#e6f4ea;color:#14532d'; }
-      cerrar();
-      aviso(fila, 'Guardado (en la demostración no se guarda de verdad). En la ficha real queda registrado quién lo cambió y cuándo.');
+    nota(fila, 'Guardado (en la demostración no se guarda de verdad). En la ficha real queda registrado quién lo cambió y cuándo.');
+  }
+
+  // Lee el texto en español e inglés de un campo bilingüe.
+  function leerIdiomas(valor) {
+    const r = { es: '', en: '' };
+    if (!valor) return r;
+    const et = valor.querySelectorAll('.idioma');
+    if (!et.length) { r.es = valor.classList.contains('vacio') ? '' : valor.textContent.trim(); return r; }
+    ['es', 'en'].forEach((i, k) => {
+      const partes = [];
+      for (let n = et[k] && et[k].nextSibling; n && !(n.nodeType === 1 && n.classList.contains('idioma')); n = n.nextSibling) partes.push(n.textContent);
+      r[i] = partes.join('').trim();
     });
+    if (r.en === '—') r.en = '';
+    return r;
+  }
+
+  function pintarValor(celda, c, datos) {
+    celda.querySelectorAll('.valor, .pastillas').forEach(n => n.remove());
+    let v;
+    if (c.tipo === 'cat') {
+      if (datos.length) {
+        v = el('ul', { class: 'pastillas' });
+        datos.forEach(t => v.append(el('li', { class: 'pastilla', text: t })));
+      } else v = el('p', { class: 'valor vacio', text: 'Sin elegir' });
+    } else if (c.bilingue) {
+      v = el('p', { class: 'valor' });
+      v.append(el('span', { class: 'idioma', style: 'margin-top: 0', text: 'EN ESPAÑOL' }), datos.es || '—', el('span', { class: 'idioma', text: 'EN INGLÉS' }), datos.en || '—');
+      if (!datos.es && !datos.en) v = el('p', { class: 'valor vacio', text: 'Sin rellenar' });
+    } else {
+      v = datos.es ? el('p', { class: 'valor', text: datos.es }) : el('p', { class: 'valor vacio', text: 'Sin rellenar' });
+    }
+    celda.prepend(v);
+  }
+
+  function editar(boton, clave) {
+    const fila = boton.closest('.fila');
+    const c = CAMPOS[clave];
+    if (!fila) return;
+    if (!c) { nota(fila, 'En la ficha real, aquí se sube el archivo (logo o dossier en PDF). En esta demostración no se puede subir.'); return; }
+    if (abierto) abierto();
+    const celda = fila.children[1];
+    const antes = [...celda.children];
+    antes.forEach(n => (n.style.display = 'none'));
+    boton.style.display = 'none';
+    const caja = el('div', { class: 'demo-editor' });
+    let recoger;
+
+    if (c.tipo === 'cat') {
+      const lista = OPCIONES[c.familia] || [];
+      const actuales = [...celda.querySelectorAll('.pastilla')].map(p => p.textContent.trim());
+      let sel = lista.filter(o => actuales.includes(o[1])).map(o => o[0]);
+      const selector = el('div', { class: 'selector', role: 'group', 'aria-labelledby': 'lbl-' + clave });
+      const contador = el('span', { class: 'contador', 'aria-live': 'polite' });
+      const repintar = () => {
+        selector.querySelectorAll('.op').forEach(b => {
+          const on = sel.includes(b.dataset.k);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          b.disabled = !on && sel.length >= c.limite;
+        });
+        contador.textContent = sel.length + ' de ' + c.limite + (sel.length >= c.limite ? ' · máximo alcanzado' : '');
+      };
+      lista.forEach(([k, nombre]) => {
+        const b = el('button', { type: 'button', class: 'op f', 'data-k': k }, el('span', { class: 'caja', 'aria-hidden': 'true', text: '✓' }), el('span', { text: nombre }));
+        b.addEventListener('click', () => {
+          sel = sel.includes(k) ? sel.filter(x => x !== k) : (sel.length < c.limite ? [...sel, k] : sel);
+          repintar();
+        });
+        selector.append(b);
+      });
+      caja.append(selector, el('div', { class: 'pie-edicion' }, contador, botonera()));
+      repintar();
+      recoger = () => lista.filter(o => sel.includes(o[0])).map(o => o[1]);
+    } else {
+      const actual = leerIdiomas(celda.querySelector('.valor'));
+      const entradas = {};
+      (c.bilingue ? ['es', 'en'] : ['es']).forEach(i => {
+        const id = 'demo-' + clave + '-' + i;
+        const etiqueta = el('label', { class: c.bilingue ? 'sub-idioma' : 'oculto', for: id, text: c.bilingue ? (i === 'es' ? 'En español' : 'En inglés') : document.getElementById('lbl-' + clave).textContent });
+        const campo = c.tipo === 'area' ? el('textarea', { id, class: 'inp f', rows: '5' }) : el('input', { id, class: 'inp f', type: c.tipo === 'correo' ? 'email' : 'text' });
+        campo.value = actual[i] || '';
+        campo.maxLength = Math.max(c.limite, campo.value.length);
+        const cuenta = el('span', { class: 'contador' });
+        const contar = () => { cuenta.textContent = campo.value.length + ' / ' + c.limite; cuenta.classList.toggle('pasa', campo.value.length > c.limite); };
+        campo.addEventListener('input', contar); contar();
+        const bloque = el('div', {}, etiqueta, campo);
+        if (i === 'en') bloque.append(el('p', { class: 'ayuda-idioma', text: AYUDA_EN }));
+        const pie = el('div', { class: 'pie-edicion' }, cuenta); pie.style.marginTop = '6px';
+        bloque.append(pie);
+        caja.append(bloque);
+        entradas[i] = campo;
+      });
+      caja.append(el('div', { class: 'pie-edicion' }, el('span'), botonera()));
+      recoger = () => ({ es: entradas.es.value.trim(), en: entradas.en ? entradas.en.value.trim() : '' });
+    }
+
+    function botonera() {
+      const cancelar = el('button', { type: 'button', class: 'btn2 f', text: 'Cancelar' });
+      const guardar = el('button', { type: 'button', class: 'btn f', text: 'Guardar' });
+      cancelar.addEventListener('click', cerrar);
+      guardar.addEventListener('click', () => {
+        const datos = recoger();
+        cerrar();
+        pintarValor(celda, c, datos);
+        const btn = fila.querySelector('.acciones .btn-editar');
+        if (btn) btn.textContent = 'Editar';
+        marcarGuardado(fila);
+      });
+      return el('span', { class: 'botones' }, cancelar, guardar);
+    }
+
+    function cerrar() {
+      caja.remove();
+      antes.forEach(n => (n.style.display = ''));
+      boton.style.display = '';
+      abierto = null;
+      boton.focus();
+    }
+
+    celda.append(caja);
+    abierto = cerrar;
+    caja.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+    const primero = caja.querySelector('input, textarea, .op');
+    if (primero) primero.focus();
   }
 
   document.addEventListener('click', e => {
     const b = e.target.closest('button[wire\\:click]');
-    if (!b) return;
-    const accion = b.getAttribute('wire:click');
-    if (accion.startsWith('editar')) { e.preventDefault(); editar(b); }
-    else if (accion === 'abrirValidar') {
-      e.preventDefault();
-      let n = document.getElementById('demo-validar');
-      if (!n) {
-        n = document.createElement('p');
-        n.id = 'demo-validar';
-        n.setAttribute('role', 'status');
-        n.style.cssText = 'margin:12px 0;padding:12px 14px;border-radius:6px;background:#fff3f6;color:#1d1d1b;font:600 14px/1.45 "Open Sans",sans-serif;border-left:4px solid #d50037';
-        b.insertAdjacentElement('afterend', n);
+    if (b) {
+      const accion = b.getAttribute('wire:click');
+      const m = accion.match(/^editar\('([^']+)'\)$/);
+      if (m) { e.preventDefault(); editar(b, m[1]); return; }
+      if (accion === 'abrirValidar') {
+        e.preventDefault();
+        let n = document.getElementById('demo-validar');
+        if (!n) {
+          n = el('p', { id: 'demo-validar', role: 'status' });
+          n.style.cssText = 'margin:12px 0;padding:12px 14px;border-radius:6px;background:#fff3f6;color:#1d1d1b;font:600 14px/1.45 "Open Sans",sans-serif;border-left:4px solid #d50037';
+          b.insertAdjacentElement('afterend', n);
+        }
+        n.textContent = 'En la ficha real, aquí la empresa confirma con su nombre y cargo que los datos son correctos, y el equipo del Pabellón recibe la ficha validada.';
       }
-      n.textContent = 'En la ficha real, aquí la empresa confirma con su nombre y cargo que los datos son correctos, y el equipo del Pabellón recibe la ficha validada.';
+      return;
+    }
+    // Los bloques se pliegan y despliegan como en la ficha real.
+    const cab = e.target.closest('button.bloque-cab');
+    if (cab) {
+      const cuerpo = document.getElementById(cab.getAttribute('aria-controls'));
+      if (!cuerpo) return;
+      const abrir = cab.getAttribute('aria-expanded') !== 'true';
+      cab.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+      cuerpo.style.display = abrir ? '' : 'none';
+      const flecha = cab.querySelector('svg');
+      if (flecha) flecha.style.transform = abrir ? 'rotate(180deg)' : '';
     }
   });
 
-  // Los bloques se abren y cierran como en la ficha real.
-  document.querySelectorAll('[x-show]').forEach(n => { n.style.display = ''; });
+  document.querySelectorAll('button.bloque-cab').forEach(cab => {
+    cab.setAttribute('aria-expanded', 'true');
+    const flecha = cab.querySelector('svg');
+    if (flecha) flecha.style.transform = 'rotate(180deg)';
+  });
 }
 </script>
 </body>
