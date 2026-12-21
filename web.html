@@ -204,7 +204,29 @@ Trabaja con clientes industriales en España, Portugal y Latinoamérica.</p>
     const url = d.video.es;
     if (media) {
       media.textContent = '';
-      if (url) {
+      const incrustado = (() => {
+        // Mismas reglas que el servidor (App\Modulos\Web\Video).
+        let u; try { u = new URL(/^https?:\/\//i.test(url) ? url : 'https://' + url); } catch (e) { return null; }
+        const h = u.hostname.toLowerCase(), r = u.pathname;
+        if (['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be'].includes(h)) {
+          let id = h === 'youtu.be' ? r.replace(/^\/+|\/+$/g, '') : (r === '/watch' ? u.searchParams.get('v') : ((r.match(/^\/(embed|shorts|live)\/([^/]+)/) || [])[2] || null));
+          return id && /^[A-Za-z0-9_-]{11}$/.test(id) ? 'https://www.youtube-nocookie.com/embed/' + id : null;
+        }
+        if (['vimeo.com', 'www.vimeo.com', 'player.vimeo.com'].includes(h)) {
+          const m = r.match(h === 'player.vimeo.com' ? /^\/video\/(\d{1,12})\/?$/ : /^\/(\d{1,12})(?:\/([0-9a-f]{6,20}))?\/?$/);
+          if (!m) return null;
+          const hh = m[2] || u.searchParams.get('h');
+          return 'https://player.vimeo.com/video/' + m[1] + '?dnt=1' + (hh && /^[0-9a-f]{6,20}$/.test(hh) ? '&h=' + hh : '');
+        }
+        return null;
+      })();
+      if (incrustado) {
+        const v = document.createElement('div'); v.className = 'nf-video';
+        const f = document.createElement('iframe');
+        f.src = incrustado; f.title = 'Vídeo de la empresa'; f.loading = 'lazy';
+        f.setAttribute('referrerpolicy', 'strict-origin'); f.setAttribute('allow', 'encrypted-media; picture-in-picture; fullscreen'); f.allowFullscreen = true;
+        v.append(f); media.append(v);
+      } else if (url) {
         const v = document.createElement('div'); v.className = 'nf-video';
         const a = document.createElement('a'); a.className = 'vp-video-enlace'; a.target = '_blank'; a.rel = 'noopener noreferrer';
         a.href = /^https?:\/\//i.test(url) ? url : 'https://' + url; a.setAttribute('aria-label', 'Abrir el vídeo');
