@@ -38,14 +38,14 @@ a{color:#ffffff}
 .cab{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end}
 .etiq{margin:0;font-size:11px;font-weight:700;letter-spacing:.12em}
 .cabecera h1{margin:12px 0 0;font:600 clamp(44px,5.6vw,80px)/1 'Bai Jamjuree',sans-serif;letter-spacing:-.01em}
-.cabecera .intro{margin:16px 0 0;max-width:680px;font-size:16px;line-height:1.5}
+.cabecera .intro{margin:16px 0 0;max-width:920px;font-size:16px;line-height:1.5}
 .cabecera .intro p{margin:0 0 10px}
 .cabecera .intro ol{margin:0 0 10px;padding-left:22px}
 .cabecera .intro li{margin:4px 0}
 .cabecera .intro .plazo{margin:14px 0 6px;font-weight:700}
-.estand{min-width:230px;padding:22px 26px;border-radius:14px;background:#00000059;border:1px solid #ffffff59;box-sizing:border-box}
-.estand p{margin:0;font-size:11px;font-weight:700;letter-spacing:.12em}
-.estand .num{margin:10px 0 0;font:300 72px/1 'Bai Jamjuree',sans-serif;letter-spacing:0}
+.estand{min-width:230px;padding:22px 26px;border-radius:14px;background:#ffffff;color:#1d1d1b;box-shadow:0 10px 30px #00000033;box-sizing:border-box;align-self:start;margin-top:34px}
+.estand p{margin:0;font-size:11px;font-weight:700;letter-spacing:.12em;color:#d50037}
+.estand .num{margin:10px 0 0;font:300 72px/1 'Bai Jamjuree',sans-serif;letter-spacing:0;color:#1d1d1b}
 .barra-fija{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;background:#000000f2;border-bottom:1px solid #ffffff26;backdrop-filter:blur(6px)}
 .barra-fija .prog{flex:1 1 280px;min-width:0}
 .barra-fija .pista{display:block;height:6px;border-radius:3px;background:#ffffff26}
@@ -158,3 +158,8 @@ main [id]{scroll-margin-top:96px}
 @media (max-width:700px){main [id]{scroll-margin-top:170px}}
 .conflicto .actual-titulo{margin:10px 0 0;font-size:13px}
 .vista-previa{margin-top:18px}
+
+.btn-blanco{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid #ffffff;background:#ffffff;color:#1d1d1b;font:600 14px 'Open Sans',sans-serif;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.btn-blanco:hover{background:#f1f0ed;border-color:#f1f0ed;color:#1d1d1b}
+.final-botones{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+@media (max-width: 900px){.estand{align-self:stretch;margin-top:0}}
