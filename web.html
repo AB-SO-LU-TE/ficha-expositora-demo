@@ -198,6 +198,24 @@ Trabaja con clientes industriales en España, Portugal y Latinoamérica.</p>
     else { const sec = $('#datos') && $('#datos').closest('section'); const h = sec && sec.querySelector(':scope > .vp-hueco:last-child'); if (h) h.replaceWith(nuevo); }
     if (!filas.length) nuevo.replaceWith(hueco('Aquí irán la industria, las tecnologías y lo que buscas en el MWC (bloque 02).', 'margin-top:28px'));
   }
+
+  if (d.video) {
+    const media = $('.nf-media');
+    const url = d.video.es;
+    if (media) {
+      media.textContent = '';
+      if (url) {
+        const v = document.createElement('div'); v.className = 'nf-video';
+        const a = document.createElement('a'); a.className = 'vp-video-enlace'; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.href = /^https?:\/\//i.test(url) ? url : 'https://' + url; a.setAttribute('aria-label', 'Abrir el vídeo');
+        const play = document.createElement('span'); play.className = 'nf-play'; play.setAttribute('aria-hidden', 'true'); play.textContent = '▶';
+        const pie = document.createElement('span'); pie.className = 'nf-pie';
+        const b = document.createElement('b'); b.textContent = 'Vídeo de la empresa';
+        const sm = document.createElement('small'); sm.textContent = 'Se verá aquí mismo, desde YouTube o Vimeo.';
+        pie.append(b, sm); v.append(a, play, pie); media.append(v);
+      } else media.append(hueco('Sin vídeo. Puedes añadir uno de YouTube o Vimeo en el bloque 04 de tu ficha.'));
+    }
+  }
 }
 </script>
 </body>
