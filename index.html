@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Ficha de expositora · Demostración</title>
+<meta name="claude:search" content="Demostración del formulario con el que cada empresa expositora revisa, completa y valida su ficha para el Pabellón. Rellenado con una empresa inventada; los cambios no se guardan.">
+<link rel="preload" href="fuentes/BaiJamjuree-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/open-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/ficha.css">
+
+</head>
+<body data-error-conexion="No se ha podido guardar. Tu texto sigue aquí: vuelve a intentarlo en unos segundos."><div id="demo-aviso" role="note" style="position:sticky;top:0;z-index:100;background:#1d1d1b;color:#fff;padding:10px 20px;font:600 14px/1.4 'Open Sans',sans-serif;text-align:center;border-bottom:3px solid #d50037">Demostración con una empresa inventada. Puedes editar los textos para ver cómo funciona, pero no se guarda nada.</div>
+<div id="red-error" class="red-error" role="alert" hidden></div>
+
+<div wire:key="lw-1387662729-0" wire:name="ficha-empresa" class="raiz">
+
+
+<header class="pad barra-marca">
+  <span class="marca">
+    <img src="marca/logo-spain-hashtag-blanco.png" alt="España. Pabellón de España en MWC27" width="104" height="40">
+    <span class="rc">RED CONECTIA</span>
+  </span>
+</header>
+
+
+<section class="pad cabecera" aria-labelledby="titulo">
+  <div class="cab">
+    <div>
+      <p class="etiq">NÉBULA REDES</p>
+      <h1 id="titulo">Ficha de la empresa</h1>
+      <div class="intro">
+        <p>Esta es la ficha de tu empresa que publicaremos en la web del Pabellón de España en MWC Barcelona 2027 a partir del 7 de enero.</p>
+        <p>Se basa en la información que tu empresa facilitó en la convocatoria por la que fue seleccionada para participar en el Pabellón. Nuestro equipo la ha completado con información pública de la empresa. Los campos ya rellenados llevan la etiqueta «Precargado».</p>
+        <p class="plazo">Qué te pedimos, antes del 23 de diciembre:</p>
+        <ol>
+          <li>Revisa cada campo y corrige lo que no sea exacto.</li>
+          <li>Completa los campos obligatorios, marcados con un asterisco (*).</li>
+                    <li>Pulsa «Validar ficha» para confirmar que la información es correcta.</li>
+        </ol>
+        <p>Cada campo se guarda por separado. Puedes cerrar la página y continuar más tarde en este mismo enlace. El enlace es exclusivo de tu empresa: compártelo solo con las personas que deban revisar la ficha.</p>
+              </div>
+    </div>
+          <div class="estand">
+        <p>TU ESTAND</p>
+        <p class="num">12</p>
+      </div>
+      </div>
+</section>
+
+
+<div class="pad barra-fija">
+  <div class="prog">
+    <span class="pista" aria-hidden="true"><span style="width: 39%"></span></span>
+    <span class="texto" aria-live="polite">Ficha completa al 39 % · 7 de 18 campos con contenido · faltan 3 obligatorios</span>
+  </div>
+      <button type="button" class="btn f" wire:click="abrirValidar">Validar ficha</button>
+  </div>
+
+<main class="pad" style="padding-top: 32px">
+  
+  <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 16px">
+      <section class="box" aria-labelledby="bt-01" style="overflow: hidden" x-data="{ ab: true }"
+      x-on:ir-a-campo.window="if ($el.querySelector('#fila-' + ($event.detail.clave || ''))) ab = true" wire:key="bloque-01">
+      <h2 id="bt-01" style="margin: 0">
+        <button type="button" class="f bloque-cab" :aria-expanded="ab ? 'true' : 'false'" aria-controls="bc-01" x-on:click="ab = !ab">
+          <span class="n">01</span>
+          <span><span class="t">Datos de la empresa</span><span class="d">Información que verá el público en la página de tu empresa, dentro de la web del Pabellón.</span></span>
+                      <span class="chip chip-borde">5 de 9 con contenido</span>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" :style="ab ? 'transform: rotate(180deg)' : ''"><path d="M6 9l6 6 6-6"></path></svg>
+        </button>
+      </h2>
+      <div id="bc-01" class="bloque-cuerpo" x-show="ab">
+                            <div class="fila" id="fila-nombre" wire:key="campo-nombre">
+            <div>
+              <span class="lbl" id="lbl-nombre">Nombre comercial</span><span aria-label="obligatorio" style="color: #ed1b43"> *</span>              <p class="ayuda">El nombre con el que se conoce a tu empresa. Aparecerá en la web, en el programa y en las pantallas del Pabellón. No es necesario incluir la forma jurídica (S.L., S.A.).</p>
+                          </div>
+
+            <div style="min-width: 0">
+                                                            <p class="valor">Nébula Redes</p>
+                                                                      </div>
+
+            <div class="acciones">
+              <span class="chip chip-pre">PRECARGADO</span>                                                <button type="button" class="btn-editar f" wire:click="editar('nombre')" aria-label="Editar Nombre comercial">Editar</button>
+                                          </div>
+          </div>
+                            <div class="fila" id="fila-web" wire:key="campo-web">
+            <div>
+              <span class="lbl" id="lbl-web">Web</span><span aria-label="obligatorio" style="color: #ed1b43"> *</span>              <p class="ayuda">Dirección de la página web de tu empresa. La enlazaremos desde tu ficha.</p>
+                          </div>
+
+            <div style="min-width: 0">
+                                                            <p class="valor">https://nebula.evolutionmakers.plus</p>
+                                                                      </div>
+
+            <div class="acciones">
+              <span class="chip chip-pre">PRECARGADO</span>                                                <button type="button" class="btn-editar f" wire:click="editar('web')" aria-label="Editar Web">Editar</button>
+                                          </div>
+          </div>
+                            <div class="fila" id="fila-claim" wire:key="campo-claim">
+            <div>
+              <span class="lbl" id="lbl-claim">Frase de presentación (claim)</span><span aria-label="obligatorio" style="color: #ed1b43"> *</span>              <p class="ayuda">Una frase breve que resuma a qué se dedica tu empresa. Aparecerá junto a su nombre en el listado de expositoras y en su página. Máximo 50 caracteres.</p>
+                          </div>
+
+            <div style="min-width: 0">
+                                                            <p class="valor"><span class="idioma" style="margin-top: 0">EN ESPAÑOL</span>Redes privadas 5G para la industria<span class="idioma">EN INGLÉS</span>—</p>
+                                                                      </div>
+
+            <div class="acciones">
+              <span class="chip chip-pre">PRECARGADO</span>                                                <button type="button" class="btn-editar f" wire:click="editar('claim')" aria-label="Editar Frase de presentación (claim)">Editar</button>
+                                          </div>
+          </div>
+                            <div class="fila" id="fila-descripcion" wire:key="campo-descripcion">
+            <div>
+              <span class="lbl" id="lbl-descripcion">Descripción de la empresa</span><span aria-label="obligatorio" style="color: #ed1b43"> *</span>              <p class="ayuda">Explica qué hace tu empresa, a quién se dirige y qué la diferencia. Será el texto principal de su página. Máximo 700 caracteres.</p>
+                          </div>
+
+            <div style="min-width: 0">
+                                                            <p class="valor"><span class="idioma" style="margin-top: 0">EN ESPAÑOL</span>Nébula Redes diseña y opera redes privadas 5G para fábricas, puertos y centros logísticos. Su plataforma une conectividad, sensores y analítica en tiempo real para que las plantas ganen eficiencia y seguridad.
+
+Trabaja con clientes industriales en España, Portugal y Latinoamérica.<span class="idioma">EN INGLÉS</span>—</p>
+                                                                      </div>
+
+            <div class="acciones">
+              <span class="chip chip-pre">PRECARGADO</span>                                                <button type="button" class="btn-editar f" wire:click="editar('descripcion')" aria-label="Editar Descripción de la empresa">Editar</button>
+                                          </div>
+          </div>
+                            <div class="fila" id="fila-que_ensena" wire:key="campo-que_ensena">
+            <div>
+              <span class="lbl" id="lbl-que_ensena">Qué mostrarás en el estand</span>              <p class="ayuda">Producto, demostración o novedad que podrán ver quienes visiten tu estand. Si aún no lo has decidido, puedes completarlo más adelante. Máximo 200 caracteres.</p>
+                          </div>
+
+            <div style="min-width: 0">
+                                                            <p class="valor vacio">Sin rellenar</p>
+                                                                      </div>
+
+            <div class="acciones">
+                                                              <button type="button" class="btn-editar f" wire:click="editar('que_ensena')" aria-label="Editar Qué mostrarás en el estand">Rellenar</button>
+                                          </div>
+          </div>
+                            <div class="fila" id="fila-linkedin" wire:key="campo-linkedin">
+            <div>
+              <span class="lbl" id="lbl-linkedin">LinkedIn</span>              <p class="ayuda">Opcional. Perfil oficial de la empresa, que enlazaremos desde su página.</p>
+                          </div>
+
+            <div style="min-width: 0">
+                                                            <p class="valor">https://www.linkedin.com/company/nebula-redes-ejemplo/</p>
+                                                                      </div>
+
+            <div class="acciones">
+              <span class="chip chip-pre">PRECARGADO</span>                                                <button type="button" class="btn-editar f" wire:click="editar('linkedin')" aria-label="Editar LinkedIn">Editar</button>
+                                          </div>
+          </div>
+                            <div class="fila" id="fila-instagram" wire:key="campo-instagram">
+            <div>
+              <span class="lbl" id="lbl-instagram">Instagram</span>              <p class="ayuda">Opcional. Perfil oficial de la empresa, que enlazaremos desde su página.</p>
+                          </div>
+
+            <div style="min-width: 0">
+                                                            <p class="valor vacio">Sin rellenar</p>
+                                                                      </div>
+
+            <div class="acciones">
+                                                              <button type="button" class="btn-editar f" wire:click="editar('instagram')" aria-label="Editar Instagram">Rellenar</button>
+                                          </div>
+          </div>
+                            <div class="fila" id="fila-x" wire:key="campo-x">
+            <div>
+              <span class="lbl" id="lbl-x">X</span>              <p class="ayuda">Opcional. Perfil oficial de la empresa, que enlazaremos desde su página.</p>
+                          </div>
+
+            <div style="min-width: 0">
+                                                            <p class="valor vacio">Sin rellenar</p>
+                                                                      </div>
+
+            <div class="acciones">
+                                                              <button type="button" class="btn-editar f" wire:click="editar('x')" aria-label="Editar X">Rellenar</button>
+                                          </div>
+          </div>
+                            <div class="fila" id="fila-correo" wire:key="campo-correo">
+            <div>
+              <span class="lbl" id="lbl-correo">Correo de la empresa</span><span aria-label="obligatorio" style="color: #ed1b43"> *</span>              <p class="ayuda">No se publica. Lo usaremos para darte acceso a Red Conectia, la plataforma con la que gestionarás la participación de tu empresa en el Pabellón, a partir del 7 de enero. Recomendamos un buzón compartido en lugar del correo de una persona.</p>
+                          </div>
+
+            <div style="min-width: 0">
+                                                            <p class="valor vacio">Sin rellenar</p>
+                                                                      </div>
+
+            <div class="acciones">
+                                                              <button type="button" class="btn-editar f" wire:click="editar('correo')" aria-label="Editar Correo de la empresa">Rellenar</button>
+                                          </div>
+          </div>
+              </div>
+    </section>
+      <section class="box" aria-labelledby="bt-02" style="overflow: hidden" x-data="{ ab: true }"
+      x-on:ir-a-campo.window="if ($el.querySelector('#fila-' + ($event.detail.clave || ''))) ab = true" wire:key="bloque-02">
+      <h2 id="bt-02" style="margin: 0">
+        <button type="button" class="f bloque-cab" :aria-expanded="ab ? 'true' : 'false'" aria-controls="bc-02" x-on:click="ab = !ab">
+          <span class="n">02</span>
+          <span><span class="t">Categorías</span><span class="d">Permiten que los visitantes encuentren a tu empresa al filtrar el listado de expositoras. También nos sirven para recomendarle contactos. Elige hasta 3 opciones en cada una.</span></span>
+                      <span class="chip chip-borde">2 de 3 con contenido</span>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" :style="ab ? 'transform: rotate(180deg)' : ''"><path d="M6 9l6 6 6-6"></path></svg>
+        </button>
+      </h2>
+      <div id="bc-02" class="bloque-cuerpo" x-show="ab">
+                            <div class="fila" id="fila-cat_industria" wire:key="campo-cat_industria">
+            <div>
+              <span class="lbl" id="lbl-cat_industria">Industria</span><span aria-label="obligatorio" style="color: #ed1b43"> *</span>              <p class="ayuda">Sectores en los que trabaja tu empresa o a los que vende sus productos y servicios.</p>
+                          </div>
+
+            <div style="min-width: 0">
+                                                            <ul class="pastillas"><li class="pastilla">Telecomunicaciones y Conectividad</li></ul>
+                              
+                        </div>
+
+            <div class="acciones">
+              <span class="chip chip-pre">PRECARGADO</span>                                                <button type="button" class="btn-editar f" wire:click="editar('cat_industria')" aria-label="Editar Industria">Editar</button>
+                                          </div>
+          </div>
+                            <div class="fila" id="fila-cat_tecnologia" wire:key="campo-cat_tecnologia">
+            <div>
+              <span class="lbl" id="lbl-cat_tecnologia">Tecnología</span><span aria-label="obligatorio" style="color: #ed1b43"> *</span>              <p class="ayuda">Tecnologías que tu empresa desarrolla o integra en sus soluciones.</p>
+                          </div>
+
+            <div style="min-width: 0">
+                                                            <ul class="pastillas"><li class="pastilla">Inteligencia Artificial, Datos y Analítica</li></ul>
+                              
+                        </div>
+
+            <div class="acciones">
+              <span class="chip chip-pre">PRECARGADO</span>                                                <button type="button" class="btn-editar f" wire:click="editar('cat_tecnologia')" aria-label="Editar Tecnología">Editar</button>
+                                          </div>
+          </div>
+                            <div class="fila" id="fila-cat_objetivo" wire:key="campo-cat_objetivo">
+            <div>
+              <span class="lbl" id="lbl-cat_objetivo">Objetivo</span><span aria-label="obligatorio" style="color: #ed1b43"> *</span>              <p class="ayuda">Qué espera conseguir tu empresa con su participación. Es el dato que más influye en los contactos que le recomendaremos.</p>
+                          </div>
+
+            <div style="min-width: 0">
+                                                            <p class="valor vacio">Sin elegir</p>
+                              
+                        </div>
+
+            <div class="acciones">
+                                                              <button type="button" class="btn-editar f" wire:click="editar('cat_objetivo')" aria-label="Editar Objetivo">Elegir</button>
+                                          </div>
+          </div>
+              </div>
+    </section>
+      <section class="box" aria-labelledby="bt-03" style="overflow: hidden" x-data="{ ab: true }"
+      x-on:ir-a-campo.window="if ($el.querySelector('#fila-' + ($event.detail.clave || ''))) ab = true" wire:key="bloque-03">
+      <h2 id="bt-03" style="margin: 0">
+        <button type="button" class="f bloque-cab" :aria-expanded="ab ? 'true' : 'false'" aria-controls="bc-03" x-on:click="ab = !ab">
+          <span class="n">03</span>
+          <span><span class="t">Información para preparar tus contactos</span><span class="d">Uso interno: no se publica. Nos ayuda a organizar encuentros con delegaciones de otros países y a recomendarte personas con las que reunirte. Elige hasta 3 opciones en cada una.</span></span>
+                      <span class="chip chip-borde">0 de 3 con contenido</span>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" :style="ab ? 'transform: rotate(180deg)' : ''"><path d="M6 9l6 6 6-6"></path></svg>
+        </button>
+      </h2>
+      <div id="bc-03" class="bloque-cuerpo" x-show="ab">
+                            <div class="fila" id="fila-cat_mercado" wire:key="campo-cat_mercado">
+            <div>
+              <span class="lbl" id="lbl-cat_mercado">Mercados prioritarios</span>              <p class="ayuda">Zonas del mundo en las que tu empresa quiere vender o encontrar socios.</p>
+                          </div>
+
+            <div style="min-width: 0">
+                                                            <p class="valor vacio">Sin elegir</p>
+                              
+                        </div>
+
+            <div class="acciones">
+                                                              <button type="button" class="btn-editar f" wire:click="editar('cat_mercado')" aria-label="Editar Mercados prioritarios">Elegir</button>
+                                          </div>
+          </div>
+                            <div class="fila" id="fila-cat_organizacion_objetivo" wire:key="campo-cat_organizacion_objetivo">
+            <div>
+              <span class="lbl" id="lbl-cat_organizacion_objetivo">Organizaciones que te interesa conocer</span>              <p class="ayuda">Tipos de entidad con los que tu empresa quiere reunirse.</p>
+                          </div>
+
+            <div style="min-width: 0">
+                                                            <p class="valor vacio">Sin elegir</p>
+                              
+                        </div>
+
+            <div class="acciones">
+                                                              <button type="button" class="btn-editar f" wire:click="editar('cat_organizacion_objetivo')" aria-label="Editar Organizaciones que te interesa conocer">Elegir</button>
+                                          </div>
+          </div>
+                            <div class="fila" id="fila-cat_cargo_objetivo" wire:key="campo-cat_cargo_objetivo">
+            <div>
+              <span class="lbl" id="lbl-cat_cargo_objetivo">Cargo o área de las personas</span>              <p class="ayuda">Responsabilidad de las personas con las que te interesa hablar dentro de esas organizaciones.</p>
+                          </div>
+
+            <div style="min-width: 0">
+                                                            <p class="valor vacio">Sin elegir</p>
+                              
+                        </div>
+
+            <div class="acciones">
+                                                              <button type="button" class="btn-editar f" wire:click="editar('cat_cargo_objetivo')" aria-label="Editar Cargo o área de las personas">Elegir</button>
+                                          </div>
+          </div>
+              </div>
+    </section>
+      <section class="box" aria-labelledby="bt-04" style="overflow: hidden" x-data="{ ab: true }"
+      x-on:ir-a-campo.window="if ($el.querySelector('#fila-' + ($event.detail.clave || ''))) ab = true" wire:key="bloque-04">
+      <h2 id="bt-04" style="margin: 0">
+        <button type="button" class="f bloque-cab" :aria-expanded="ab ? 'true' : 'false'" aria-controls="bc-04" x-on:click="ab = !ab">
+          <span class="n">04</span>
+          <span><span class="t">Imágenes y documentos</span><span class="d">Debajo de cada archivo te indicamos dónde se verá.</span></span>
+                      <span class="chip chip-borde">0 de 3 con contenido</span>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" :style="ab ? 'transform: rotate(180deg)' : ''"><path d="M6 9l6 6 6-6"></path></svg>
+        </button>
+      </h2>
+      <div id="bc-04" class="bloque-cuerpo" x-show="ab">
+                            <div class="fila" id="fila-logo" wire:key="campo-logo">
+            <div>
+              <span class="lbl" id="lbl-logo">Logotipo</span><span aria-label="obligatorio" style="color: #ed1b43"> *</span>              <p class="ayuda">Archivo SVG con fondo transparente, que se ve nítido a cualquier tamaño. Si no lo tienes, sirve un PNG. Máximo 2 MB.</p>
+              <p class="donde"><strong>Dónde se verá:</strong> En el listado de expositoras y en la página de tu empresa en la web, en Red Conectia y en las pantallas del Pabellón.</p>            </div>
+
+            <div style="min-width: 0">
+                          <div class="fichero">
+                                  <span class="mini vacio" aria-hidden="true">SVG</span>
+                  <span class="valor vacio">Sin archivo</span>
+                              </div>
+                            <div wire:loading wire:target="archivos.logo" class="ayuda">Guardando…</div>
+              
+                        </div>
+
+            <div class="acciones">
+                                                              
+                  <label class="btn-editar subir">Subir archivo<input type="file" class="oculto" wire:model="archivos.logo"
+                      aria-label="Editar Logotipo"
+                      accept=".svg,.png,image/svg+xml,image/png"></label>
+                                                            </div>
+          </div>
+                            <div class="fila" id="fila-video" wire:key="campo-video">
+            <div>
+              <span class="lbl" id="lbl-video">Vídeo</span>              <p class="ayuda">Enlace a un vídeo de tu empresa en YouTube o Vimeo.</p>
+              <p class="donde"><strong>Dónde se verá:</strong> En la galería de la página de tu empresa.</p>            </div>
+
+            <div style="min-width: 0">
+                                                            <p class="valor vacio">Sin rellenar</p>
+                                                                      </div>
+
+            <div class="acciones">
+                                                              <button type="button" class="btn-editar f" wire:click="editar('video')" aria-label="Editar Vídeo">Rellenar</button>
+                                          </div>
+          </div>
+                            <div class="fila" id="fila-folleto" wire:key="campo-folleto">
+            <div>
+              <span class="lbl" id="lbl-folleto">Folleto</span>              <p class="ayuda">Opcional. Documento en PDF sobre tu empresa o sus productos. Máximo 10 MB.</p>
+              <p class="donde"><strong>Dónde se verá:</strong> En la página de tu empresa, para que los visitantes puedan descargarlo.</p>            </div>
+
+            <div style="min-width: 0">
+                          <div class="fichero">
+                                  <span class="mini vacio" aria-hidden="true">PDF</span>
+                  <span class="valor vacio">Sin archivo</span>
+                              </div>
+                            <div wire:loading wire:target="archivos.folleto" class="ayuda">Guardando…</div>
+              
+                        </div>
+
+            <div class="acciones">
+                                                              
+                  <label class="btn-editar subir">Subir archivo<input type="file" class="oculto" wire:model="archivos.folleto"
+                      aria-label="Editar Folleto"
+                      accept=".pdf,application/pdf"></label>
+                                                            </div>
+          </div>
+              </div>
+    </section>
+  
+    </div>
+
+  
+  <div class="box final">
+    <div>
+      <p>Cada campo se guarda al pulsar «Guardar». Cuando lo hayas revisado todo, pulsa «Validar ficha».</p>
+      <p class="faltan" style="margin-top: 6px">Para validar la ficha falta completar: Correo de la empresa, Objetivo, Logotipo.</p>      <p style="margin-top: 6px">¿Tienes alguna duda? Escribe a Martina García, tu persona de contacto en el Pabellón: <a href="mailto:expositor.spainmwc@red.es">expositor.spainmwc@red.es</a></p>
+    </div>
+          <button type="button" class="btn f" wire:click="abrirValidar">Validar ficha</button>
+      </div>
+</main>
+
+<footer class="pie">
+  <div class="pad textos">
+          <p><span class="legal-pendiente">Protección de datos: texto pendiente de validar.</span></p>
+      </div>
+  <div class="pad institucional">
+    <img class="franja" src="marca/franja-institucional.png" alt="Gobierno de España · Ministerio para la Transformación Digital y de la Función Pública · Secretaría de Estado de Digitalización e Inteligencia Artificial · red.es" width="620" height="74">
+    <img class="logo" src="marca/logo-spain-hashtag-blanco.png" alt="España. Pabellón de España en MWC27" width="115" height="44">
+  </div>
+</footer>
+
+</div>
+
+
+
+<script>{
+  // Demostración: imita la edición de la ficha en el navegador. No guarda nada.
+  const largos = { descripcion: 700, que_ensena: 300 };
+  const textos = ['nombre', 'web', 'claim', 'descripcion', 'que_ensena', 'linkedin', 'instagram', 'x', 'correo', 'video'];
+  const limites = { nombre: 120, claim: 50 };
+
+  function aviso(fila, texto) {
+    let n = fila.querySelector('.demo-nota');
+    if (!n) {
+      n = document.createElement('p');
+      n.className = 'demo-nota';
+      n.setAttribute('role', 'status');
+      n.style.cssText = 'margin:10px 0 0;padding:10px 12px;border-radius:6px;background:#fff3f6;color:#1d1d1b;font:400 14px/1.45 "Open Sans",sans-serif;border-left:4px solid #d50037';
+      fila.children[1].appendChild(n);
+    }
+    n.textContent = texto;
+  }
+
+  function editar(boton) {
+    const clave = (boton.getAttribute('wire:click').match(/editar\('([^']+)'\)/) || [])[1];
+    const fila = boton.closest('.fila');
+    if (!clave || !fila) return;
+    if (!textos.includes(clave)) {
+      aviso(fila, clave.startsWith('cat_')
+        ? 'En la ficha real, aquí se abre la lista de opciones para marcar. En esta demostración no se puede cambiar.'
+        : 'En la ficha real, aquí se sube el archivo (logo o dossier). En esta demostración no se puede subir.');
+      return;
+    }
+    if (fila.querySelector('.demo-editor')) return;
+    const celda = fila.children[1];
+    const valor = celda.querySelector('.valor');
+    // En los campos en dos idiomas se edita el español y el inglés se deja como está.
+    const etiquetas = valor ? valor.querySelectorAll('.idioma') : [];
+    const nodosEs = [];
+    if (etiquetas.length) {
+      for (let n = etiquetas[0].nextSibling; n && !(n.nodeType === 1 && n.classList.contains('idioma')); n = n.nextSibling) nodosEs.push(n);
+    }
+    const actual = etiquetas.length ? nodosEs.map(n => n.textContent).join('').trim() : (valor ? valor.textContent.trim() : '');
+    const caja = document.createElement('div');
+    caja.className = 'demo-editor';
+    const largo = largos[clave];
+    const campo = document.createElement(largo ? 'textarea' : 'input');
+    campo.value = actual;
+    campo.setAttribute('aria-labelledby', 'lbl-' + clave);
+    campo.style.cssText = 'width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #8a8a88;border-radius:6px;font:400 16px/1.5 "Open Sans",sans-serif;' + (largo ? 'min-height:160px' : '');
+    const max = largo || limites[clave];
+    if (max) campo.maxLength = max;
+    const cuenta = document.createElement('p');
+    cuenta.style.cssText = 'margin:6px 0 0;font:400 13px "Open Sans",sans-serif;opacity:.8';
+    const contar = () => { cuenta.textContent = max ? campo.value.length + ' / ' + max + ' caracteres' : ''; };
+    campo.addEventListener('input', contar);
+    contar();
+    const botones = document.createElement('div');
+    botones.style.cssText = 'display:flex;gap:10px;margin-top:10px;flex-wrap:wrap';
+    const guardar = document.createElement('button');
+    guardar.type = 'button'; guardar.className = 'btn'; guardar.textContent = 'Guardar';
+    const cancelar = document.createElement('button');
+    cancelar.type = 'button'; cancelar.className = 'btn-editar'; cancelar.textContent = 'Cancelar';
+    cancelar.style.cssText = 'color:inherit;border-color:currentColor';
+    botones.append(guardar, cancelar);
+    caja.append(campo, cuenta, botones);
+    const antes = [...celda.childNodes];
+    antes.forEach(n => n.nodeType === 1 && (n.style.display = 'none'));
+    celda.appendChild(caja);
+    boton.style.display = 'none';
+    campo.focus();
+    const cerrar = () => {
+      caja.remove();
+      antes.forEach(n => n.nodeType === 1 && (n.style.display = ''));
+      boton.style.display = '';
+      boton.focus();
+    };
+    cancelar.addEventListener('click', cerrar);
+    campo.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+    guardar.addEventListener('click', () => {
+      const nuevo = campo.value.trim();
+      if (etiquetas.length) {
+        nodosEs.forEach(n => n.remove());
+        etiquetas[0].after(document.createTextNode(nuevo));
+      } else if (valor) valor.textContent = nuevo;
+      else {
+        const p = document.createElement('p');
+        p.className = 'valor';
+        p.textContent = nuevo;
+        celda.prepend(p);
+      }
+      const chip = fila.querySelector('.chip');
+      if (chip) { chip.textContent = 'GUARDADO'; chip.className = 'chip'; chip.style.cssText = 'background:#e6f4ea;color:#14532d'; }
+      cerrar();
+      aviso(fila, 'Guardado (en la demostración no se guarda de verdad). En la ficha real queda registrado quién lo cambió y cuándo.');
+    });
+  }
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button[wire\\:click]');
+    if (!b) return;
+    const accion = b.getAttribute('wire:click');
+    if (accion.startsWith('editar')) { e.preventDefault(); editar(b); }
+    else if (accion === 'abrirValidar') {
+      e.preventDefault();
+      let n = document.getElementById('demo-validar');
+      if (!n) {
+        n = document.createElement('p');
+        n.id = 'demo-validar';
+        n.setAttribute('role', 'status');
+        n.style.cssText = 'margin:12px 0;padding:12px 14px;border-radius:6px;background:#fff3f6;color:#1d1d1b;font:600 14px/1.45 "Open Sans",sans-serif;border-left:4px solid #d50037';
+        b.insertAdjacentElement('afterend', n);
+      }
+      n.textContent = 'En la ficha real, aquí la empresa confirma con su nombre y cargo que los datos son correctos, y el equipo del Pabellón recibe la ficha validada.';
+    }
+  });
+
+  // Los bloques se abren y cierran como en la ficha real.
+  document.querySelectorAll('[x-show]').forEach(n => { n.style.display = ''; });
+}
+</script>
+</body>
+</html>

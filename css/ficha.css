@@ -1,0 +1,160 @@
+/* Ficha de la empresa · Red Conectia. Copiado del diseño aprobado (docs/diseno-ficha.html) con los cambios del encargo. */
+@font-face{font-family:'Bai Jamjuree';font-weight:300;font-style:normal;font-display:swap;src:url(../fuentes/BaiJamjuree-Light.woff2) format('woff2')}
+@font-face{font-family:'Bai Jamjuree';font-weight:400;font-style:normal;font-display:swap;src:url(../fuentes/BaiJamjuree-Regular.woff2) format('woff2')}
+@font-face{font-family:'Bai Jamjuree';font-weight:500;font-style:normal;font-display:swap;src:url(../fuentes/BaiJamjuree-Medium.woff2) format('woff2')}
+@font-face{font-family:'Bai Jamjuree';font-weight:600;font-style:normal;font-display:swap;src:url(../fuentes/BaiJamjuree-SemiBold.woff2) format('woff2')}
+@font-face{font-family:'Bai Jamjuree';font-weight:700;font-style:normal;font-display:swap;src:url(../fuentes/BaiJamjuree-Bold.woff2) format('woff2')}
+@font-face{font-family:'Open Sans';font-weight:300 800;font-style:normal;font-display:swap;src:url(../fuentes/open-sans-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Open Sans';font-weight:300 800;font-style:normal;font-display:swap;src:url(../fuentes/open-sans-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* --- Del diseño, tal cual --- */
+body{margin:0;background:#000000}
+a{color:#ffffff}
+.f:focus-visible{outline:2px solid #ffffff;outline-offset:2px}
+.pad{padding-left:clamp(16px,6.6vw,96px);padding-right:clamp(16px,6.6vw,96px)}
+.box{background:#1d1d1b;border:1px solid #ffffff33;border-radius:22px;box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid #d50037;background:#d50037;color:#ffffff;font:600 14px 'Open Sans',sans-serif;cursor:pointer;text-decoration:none;box-sizing:border-box;white-space:nowrap}
+.btn:hover{background:#ed1b43;border-color:#ed1b43}
+.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid #ffffffb3;background:none;color:#ffffff;font:600 14px 'Open Sans',sans-serif;cursor:pointer;text-decoration:none;box-sizing:border-box;white-space:nowrap}
+.btn2:hover{background:#ffffff14}
+.inp{width:100%;min-height:48px;padding:0 14px;box-sizing:border-box;border-radius:6px;border:1px solid #ffffff;background:#000000;color:#ffffff;font:400 15px 'Open Sans',sans-serif}
+.inp:focus{outline:2px solid #ffffff;outline-offset:1px}
+.fila{display:grid;grid-template-columns:220px minmax(0,1fr) auto;gap:20px;align-items:start;padding:20px 0;border-top:1px solid #ffffff1f}
+.lbl{font-size:14px;font-weight:600}
+.ayuda{margin:6px 0 0;font-size:12px;line-height:1.45;color:#8a8a87}
+.selector{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;padding:14px;border-radius:14px;background:#000000;border:1px solid #ffffff33}
+@keyframes ent{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ent{animation:ent .35s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion: reduce){.ent{animation:none!important}}
+@media (max-width: 900px){.fila{grid-template-columns:1fr;gap:10px}.cab{grid-template-columns:1fr!important}}
+
+/* --- Piezas del diseño que allí iban en línea --- */
+.raiz{position:relative;background:#000000;color:#ffffff;font-family:'Open Sans',sans-serif;min-width:320px;padding-bottom:0}
+.barra-marca{display:flex;align-items:center;gap:24px;padding-top:14px;padding-bottom:14px;border-bottom:1px solid #ffffff26}
+.barra-marca .marca{display:flex;align-items:center;gap:14px;text-decoration:none}
+.barra-marca img{height:40px;width:auto;display:block}
+.barra-marca .rc{padding-left:14px;border-left:1px solid #ffffff4d;font-size:11px;font-weight:700;letter-spacing:.12em}
+.cabecera{position:relative;overflow:hidden;padding-top:40px;padding-bottom:40px;background-color:#e41742;background-image:radial-gradient(70% 120% at 100% 100%,#f47b28 0%,rgba(244,123,40,0) 70%),radial-gradient(60% 120% at 0% 100%,#74184c 0%,rgba(116,24,76,0) 72%)}
+.cab{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end}
+.etiq{margin:0;font-size:11px;font-weight:700;letter-spacing:.12em}
+.cabecera h1{margin:12px 0 0;font:600 clamp(44px,5.6vw,80px)/1 'Bai Jamjuree',sans-serif;letter-spacing:-.01em}
+.cabecera .intro{margin:16px 0 0;max-width:680px;font-size:16px;line-height:1.5}
+.cabecera .intro p{margin:0 0 10px}
+.cabecera .intro ol{margin:0 0 10px;padding-left:22px}
+.cabecera .intro li{margin:4px 0}
+.cabecera .intro .plazo{margin:14px 0 6px;font-weight:700}
+.estand{min-width:230px;padding:22px 26px;border-radius:14px;background:#00000059;border:1px solid #ffffff59;box-sizing:border-box}
+.estand p{margin:0;font-size:11px;font-weight:700;letter-spacing:.12em}
+.estand .num{margin:10px 0 0;font:300 72px/1 'Bai Jamjuree',sans-serif;letter-spacing:0}
+.barra-fija{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px;background:#000000f2;border-bottom:1px solid #ffffff26;backdrop-filter:blur(6px)}
+.barra-fija .prog{flex:1 1 280px;min-width:0}
+.barra-fija .pista{display:block;height:6px;border-radius:3px;background:#ffffff26}
+.barra-fija .pista span{display:block;height:6px;border-radius:3px;background:#ffffff}
+.barra-fija .texto{display:block;margin-top:8px;font-size:13px;color:#d6d6d3}
+.chip{display:inline-block;padding:5px 8px;border-radius:3px;font-size:10px;font-weight:700;letter-spacing:.1em;line-height:1;white-space:nowrap}
+.chip-pre{border:1px solid #ed1b43;color:#ffffff}
+.chip-borde{border:1px solid #ffffff59;color:#ffffff}
+.chip-lleno{background:#ffffff;color:#1d1d1b}
+.chip-ok{background:#ffffff;color:#1d1d1b}
+.bloque-cab{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:18px;align-items:center;width:100%;padding:22px 26px;border:0;background:none;color:#ffffff;text-align:left;cursor:pointer;font-family:'Open Sans',sans-serif}
+.bloque-cab .n{font:300 36px/1 'Bai Jamjuree',sans-serif;color:#ed1b43}
+.bloque-cab .t{display:block;font:600 24px/1.1 'Bai Jamjuree',sans-serif}
+.bloque-cab .d{display:block;margin-top:4px;font:400 13px 'Open Sans',sans-serif;color:#b3b3b0}
+.bloque-cab svg{transition:transform .2s}
+.bloque-cuerpo{padding:0 26px 10px}
+.valor{margin:0;font-size:15px;line-height:1.5;word-break:break-word;white-space:pre-line;color:#ffffff}
+.valor.vacio{color:#8a8a87;font-style:italic}
+.valor .idioma{display:block;margin-top:10px;font-size:11px;font-weight:700;letter-spacing:.1em;color:#8a8a87;font-style:normal}
+.acciones{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:180px;flex-wrap:wrap}
+.btn-editar{min-height:40px;padding:0 12px;border-radius:6px;border:1px solid #ffffff8c;background:none;color:#ffffff;font:600 13px 'Open Sans',sans-serif;cursor:pointer}
+.btn-editar:hover{background:#ffffff14}
+.pie-edicion{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.pie-edicion .contador{font-size:12px;color:#8a8a87}
+.pie-edicion .contador.pasa{color:#ff8fa6;font-weight:700}
+.pie-edicion .botones{display:flex;gap:8px}
+textarea.inp{padding:12px 14px;min-height:120px;resize:vertical;line-height:1.45}
+.sub-idioma{display:block;margin:14px 0 6px;font-size:12px;font-weight:600;color:#d6d6d3}
+.sub-idioma:first-child{margin-top:0}
+.donde{margin:8px 0 0;padding:8px 10px;border-left:3px solid #ed1b43;background:#ffffff0d;font-size:12px;line-height:1.45;color:#ffffff}
+.donde strong{font-weight:700}
+.final .faltan{color:#ffffff;font-weight:600}
+.ayuda-idioma{margin:4px 0 0;font-size:12px;color:#8a8a87}
+.pastillas{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.pastilla{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:999px;font:600 13px 'Open Sans',sans-serif;box-sizing:border-box;color:#ffffff;background-color:#e41742;background-image:radial-gradient(80% 140% at 100% 100%,#f47b28 0%,rgba(244,123,40,0) 70%),radial-gradient(70% 140% at 0% 100%,#74184c 0%,rgba(116,24,76,0) 72%)}
+.op{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border-radius:8px;text-align:left;font:400 13px/1.3 'Open Sans',sans-serif;color:#ffffff;cursor:pointer;box-sizing:border-box;background:none;border:1px solid #ffffff33}
+.op[aria-pressed=true]{font-weight:600;background:#ffffff14;border:1px solid #ffffff}
+.op[disabled]{opacity:.4;cursor:not-allowed}
+.op .caja{display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:4px;font-size:13px;font-weight:700;box-sizing:border-box;border:1.5px solid #ffffff80;color:transparent}
+.op[aria-pressed=true] .caja{border:0;color:#ffffff;background-color:#e41742;background-image:radial-gradient(80% 140% at 100% 100%,#f47b28 0%,rgba(244,123,40,0) 70%),radial-gradient(70% 140% at 0% 100%,#74184c 0%,rgba(116,24,76,0) 72%)}
+.mini{display:grid;place-items:center;width:56px;height:56px;border-radius:8px;font-size:10px;font-weight:700;flex:none;overflow:hidden;box-sizing:border-box}
+.mini.vacio{border:1px dashed #ffffff59;color:#8a8a87}
+.mini.claro{background:#ffffff;color:#1d1d1b}
+.mini.oscuro{background:#1d1d1b;border:1px solid #ffffff59;color:#ffffff}
+.mini img{max-width:84%;max-height:84%;object-fit:contain;display:block}
+.mini.foto{width:96px;height:64px}
+.mini.foto img{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:cover}
+.fichero{display:flex;align-items:center;gap:12px;min-width:0}
+.fichero .nombre{font-size:15px;line-height:1.5;word-break:break-word;min-width:0}
+.fichero .nombre small{display:block;font-size:12px;color:#8a8a87}
+.aviso-largo,.aviso-campo{margin:10px 0 0;padding:10px 12px;border-radius:8px;font-size:13px;line-height:1.45}
+.aviso-largo{background:#f47b2826;border:1px solid #f47b28;color:#ffffff}
+.aviso-campo{background:#d5003726;border:1px solid #ed1b43;color:#ffffff}
+.aviso-info{background:#ffffff14;border:1px solid #ffffff59}
+.conflicto{margin-top:12px;padding:14px;border-radius:10px;border:1px solid #f47b28;background:#f47b281a}
+.conflicto p{margin:0 0 8px;font-size:13px}
+.conflicto .actual{margin:0 0 12px;padding:10px 12px;border-radius:6px;background:#000000;font-size:14px;white-space:pre-line;word-break:break-word}
+.mensaje{margin:16px 0 0;padding:14px 16px;border-radius:12px;font-size:15px;line-height:1.45}
+.mensaje.ok{background:#ffffff;color:#1d1d1b;font-weight:600}
+.mensaje.info{background:#1d1d1b;border:1px solid #f47b28}
+.final{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:24px;padding:22px 26px}
+.final p{margin:0;font-size:14px;line-height:1.5;color:#d6d6d3}
+.pie{margin-top:48px;border-top:1px solid #ffffff26}
+.pie .textos{padding-top:24px;padding-bottom:24px;font-size:13px;color:#b3b3b0;line-height:1.6}
+.pie .textos p{margin:0 0 6px}
+.pie .legal-pendiente{display:inline-block;padding:6px 10px;border:1px dashed #f47b28;color:#f47b28;border-radius:6px}
+.pie .institucional{background:#ffffff;padding-top:18px;padding-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.pie .institucional img.franja{height:auto;width:100%;max-width:620px;display:block}
+.pie .institucional img.logo{height:44px;width:auto;display:block;background:#000;padding:8px 12px;border-radius:6px}
+.modal-fondo{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:#000000b3}
+.modal{width:100%;max-width:520px;padding:28px}
+.modal h2{margin:0;font:600 28px/1.1 'Bai Jamjuree',sans-serif}
+.modal label{display:block;margin-top:14px;font-size:13px;font-weight:600}
+.modal .inp{margin-top:6px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mesa{margin:8px 0 18px;padding:20px 22px;border-radius:14px;border:1px solid #ffffff33;background:#000000}
+.mesa .etiq{color:#b3b3b0}
+.mesa h3{margin:10px 0 0;font:600 22px/1.2 'Bai Jamjuree',sans-serif}
+.mesa .titulo{margin:6px 0 0;font-size:16px;line-height:1.45}
+.mesa .nota{margin:6px 0 0;font-size:12px;color:#8a8a87}
+.mesa .horario{margin:12px 0 0;font-size:15px;font-weight:600}
+.consiste{margin:0 0 18px}
+.consiste h3{margin:0 0 8px;font:600 18px/1.2 'Bai Jamjuree',sans-serif}
+.consiste ul{margin:0 0 8px;padding-left:20px;font-size:14px;line-height:1.5}
+.consiste li{margin:4px 0}
+.consiste p{margin:0;font-size:14px;line-height:1.5;color:#d6d6d3}
+.pregunta{margin:0 0 16px;padding:0;border:0;min-width:0}
+.pregunta legend{padding:0;margin:0 0 8px;font-size:15px;font-weight:600}
+.opciones{display:flex;flex-wrap:wrap;gap:8px}
+.opciones label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid #ffffff59;border-radius:8px;font-size:14px;cursor:pointer}
+.opciones label:has(input:checked){border-color:#ffffff;background:#ffffff14;font-weight:600}
+.opciones label:has(input:focus-visible){outline:2px solid #ffffff;outline-offset:2px}
+.opciones input{accent-color:#d50037;width:18px;height:18px;margin:0}
+.programa-quien{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.programa-quien label{display:block;font-size:13px;font-weight:600}
+.programa-quien .inp{margin-top:6px}
+.derechos{margin:16px 0 0;font-size:12px;line-height:1.5;color:#b3b3b0;white-space:pre-line}
+@media (max-width: 900px){.programa-quien{grid-template-columns:1fr}.mesa{padding:16px}}
+.red-error{position:fixed;left:16px;right:16px;bottom:16px;z-index:30;max-width:720px;margin:0 auto;padding:14px 16px;border-radius:12px;background:#d50037;color:#fff;font-size:14px;line-height:1.45;box-shadow:0 8px 30px #0008}
+.no-disponible{min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center}
+.no-disponible h1{font:600 40px/1.1 'Bai Jamjuree',sans-serif;margin:0 0 12px}
+.no-disponible p{color:#b3b3b0;font-size:15px}
+@media (max-width: 900px){.acciones{justify-content:flex-start;min-width:0}.bloque-cab{grid-template-columns:auto minmax(0,1fr) auto;padding:18px}.bloque-cab .chip{grid-column:2;justify-self:start}.bloque-cuerpo{padding:0 18px 10px}.estand{min-width:0}.final{padding:18px}}
+
+/* Botón de subir: el campo de archivo real va dentro, oculto a la vista pero con foco */
+.btn-editar.subir{position:relative;display:inline-flex;align-items:center;cursor:pointer}
+.btn-editar.subir:has(input:focus-visible){outline:2px solid #ffffff;outline-offset:2px}
+/* Que la barra fija no tape lo que se enfoca o se salta con un enlace (#bloque-05, campos con error) */
+main [id]{scroll-margin-top:96px}
+@media (max-width:700px){main [id]{scroll-margin-top:170px}}
+.conflicto .actual-titulo{margin:10px 0 0;font-size:13px}
+.vista-previa{margin-top:18px}
