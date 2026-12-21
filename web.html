@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Vista previa web · Demostración</title>
+<link rel="stylesheet" href="vista-web/base.css">
+<link rel="stylesheet" href="vista-web/v5.css">
+<link rel="stylesheet" href="vista-web/interior-v5.css">
+<link rel="stylesheet" href="vista-web/ficha-v5.css">
+<style>
+.vp-barra{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:12px 24px;background:#d50037;color:#fff;font:600 15px/1.4 'Open Sans',sans-serif}
+.vp-barra img{height:28px;width:auto}
+.vp-barra p{margin:0;flex:1 1 320px;font-weight:400}
+.vp-barra p b{font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-right:6px}
+.vp-barra a{color:#fff;font-weight:700;white-space:nowrap}
+.vp-barra a:focus-visible,.vp-hueco:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.vp-hueco{display:block;padding:16px 18px;border:2px dashed rgba(255,255,255,.55);border-radius:12px;color:rgba(255,255,255,.85);font:400 15px/1.5 'Open Sans',sans-serif}
+.vp-hueco.claro{border-color:#b9b7b2;color:#4a4a48}
+.vp-logo-hueco{display:flex;align-items:center;justify-content:center;width:100%;height:100%;padding:8px;color:#4a4a48;font:600 12px/1.3 'Open Sans',sans-serif;text-align:center}
+.vp-inerte{cursor:default}
+.vp-dossier{display:inline-flex;align-items:center;gap:12px;margin-top:28px;padding:14px 24px;border:2px solid #fff;border-radius:8px;color:#fff;font:700 16px/1.2 'Open Sans',sans-serif;text-decoration:none}
+.vp-dossier:hover{background:rgba(255,255,255,.12)}
+.vp-dossier:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.vp-dossier svg{flex:none}
+.vp-sobre-texto p{white-space:pre-line}
+.vp-video-enlace{position:absolute;inset:0;z-index:2}
+.vp-nota{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:14px 0 22px;padding:12px 16px;border:1px dashed rgba(255,255,255,.5);border-radius:10px;color:rgba(255,255,255,.88);font:400 15px/1.5 'Open Sans',sans-serif}
+.vp-etq{display:inline-block;padding:4px 10px;border-radius:999px;background:#d50037;color:#fff;font:700 12px/1.2 'Open Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.vp-ejemplo .fa,.vp-ejemplo .f{cursor:default}
+@media (min-width:1001px){.fe4-datos.vp-n3{grid-template-columns:repeat(3,minmax(0,1fr))}.fe4-datos.vp-n2{grid-template-columns:repeat(2,minmax(0,1fr))}.fe4-datos.vp-n1{grid-template-columns:1fr}}
+.fe4-cta-fila .vp-inerte{display:inline-flex;align-items:center;padding:14px 24px;border-radius:8px;background:#fff;color:#1d1d1b!important;font-weight:700}
+.vp-pie{padding:32px 24px;background:#000;color:#fff;font:400 14px/1.5 'Open Sans',sans-serif}
+.vp-pie span{margin-right:20px}
+</style>
+</head>
+<body class="p5 p5i">
+<div class="vp-barra" role="region" aria-label="Vista previa · Tu página en la web del Pabellón">
+<img src="marca/logo-spain-hashtag-blanco.png" alt="#SPAIN">
+<p>Vista previa. Así se verá tu página en la web del Pabellón a partir del 7 de enero, con los datos que tiene ahora tu ficha. En la vista previa los botones no llevan a ninguna parte.</p>
+<a href="index.html">← Volver a mi ficha</a>
+</div>
+
+<div style="background:#000;color:#fff;font-family:'Open Sans',sans-serif;min-width:320px;overflow:hidden">
+<main class="fe4 nueva">
+<header class="h5 h5i">
+<video class="h5-video" src="vista-web/gradiente.mp4" autoplay muted loop playsinline aria-hidden="true" tabindex="-1"></video>
+<div class="h5-velo" aria-hidden="true"></div>
+<canvas class="cinta" aria-hidden="true"></canvas>
+<div class="h5i-in">
+<nav aria-label="Migas de pan" class="h5i-migas"><ol><li><span>Inicio</span></li><li><span aria-hidden="true">/</span><span>Expositores</span></li><li><span aria-hidden="true">/</span><span>Nébula Redes</span></li></ol></nav>
+<div class="fe4-ids">
+<div class="fe4-logo">
+<span class="vp-logo-hueco">Aquí irá tu logotipo (bloque 04).</span>
+</div>
+<div class="fe4-estand">Estand <b>12</b></div>
+</div>
+<h1 id="empresa">Nébula Redes</h1>
+<p>Redes privadas 5G para la industria</p>
+<div class="h5-btns">
+<span class="v4-btn b5 b5-w vp-inerte" aria-disabled="true">Contactar en Red Conectia <span aria-hidden="true">→</span></span>
+<a href="https://nebula.evolutionmakers.plus" class="v4-btn b5 b5-o" target="_blank" rel="noopener noreferrer">nebula.evolutionmakers.plus <span aria-hidden="true">↗</span></a>
+<a href="https://www.linkedin.com/company/nebula-redes-ejemplo/" class="v4-btn b5 b5-o" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+</div>
+</div>
+</header>
+
+<section class="p5-n p5-s nf" aria-labelledby="datos">
+<h2 id="datos">Sobre Nébula Redes</h2>
+<div class="nf-sobre con-video">
+<div class="vp-sobre-texto">
+<p>Nébula Redes diseña y opera redes privadas 5G para fábricas, puertos y centros logísticos. Su plataforma une conectividad, sensores y analítica en tiempo real para que las plantas ganen eficiencia y seguridad.
+
+Trabaja con clientes industriales en España, Portugal y Latinoamérica.</p>
+<p class="vp-hueco" style="margin-top:28px">Aquí irá el botón para descargar tu dossier, si lo subes en el bloque 04 (PDF).</p>
+<div class="nf-estand vp-inerte"><span><b>Estand 12</b><small>Fira Gran Via, Barcelona<br>1–4 de marzo de 2027</small></span><i>Ver en el plano <span aria-hidden="true">→</span></i></div>
+</div>
+<div class="nf-media">
+<p class="vp-hueco">Sin vídeo. Puedes añadir uno de YouTube o Vimeo en el bloque 04 de tu ficha.</p>
+</div>
+</div>
+<dl class="fe4-datos vp-n2">
+<div><dt>Industria / sector</dt><dd>Telecomunicaciones y Conectividad</dd></div>
+<div><dt>Tecnologías</dt><dd>Inteligencia Artificial, Datos y Analítica</dd></div>
+</dl>
+</section>
+
+<section class="p5-n p5-s nf vp-seccion" aria-labelledby="equipo">
+<div class="nf-cab"><h2 id="equipo">El equipo en el Pabellón</h2><div class="eq-fl"><button type="button" aria-label="Personas anteriores" data-eq="-1">←</button><button type="button" aria-label="Personas siguientes" data-eq="1">→</button></div></div>
+<p class="vp-nota"><span class="vp-etq">Ejemplo</span>Aquí aparecerán las personas de tu empresa que se den de alta en Red Conectia, para que los visitantes puedan contactar con ellas.</p>
+<ul class="eq vp-ejemplo" tabindex="0" aria-labelledby="equipo">
+<li><div class="eq-q"><span class="eq-f e0" aria-hidden="true"><svg class="sil" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="39" r="19"/><path d="M12 112c0-30 16-46 38-46s38 16 38 46z"/></svg></span><span><b>Laura Martín</b><small>Directora general</small></span></div><span class="v4-btn b5 eq-c vp-inerte" aria-disabled="true" aria-label="Contactar con Laura Martín en Red Conectia">Contactar</span></li>
+<li><div class="eq-q"><span class="eq-f e1" aria-hidden="true"><svg class="sil" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="39" r="19"/><path d="M12 112c0-30 16-46 38-46s38 16 38 46z"/></svg></span><span><b>Javier Ruiz</b><small>Director comercial</small></span></div><span class="v4-btn b5 eq-c vp-inerte" aria-disabled="true" aria-label="Contactar con Javier Ruiz en Red Conectia">Contactar</span></li>
+<li><div class="eq-q"><span class="eq-f e2" aria-hidden="true"><svg class="sil" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="39" r="19"/><path d="M12 112c0-30 16-46 38-46s38 16 38 46z"/></svg></span><span><b>Marta Gómez</b><small>Responsable de alianzas</small></span></div><span class="v4-btn b5 eq-c vp-inerte" aria-disabled="true" aria-label="Contactar con Marta Gómez en Red Conectia">Contactar</span></li>
+<li><div class="eq-q"><span class="eq-f e3" aria-hidden="true"><svg class="sil" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="39" r="19"/><path d="M12 112c0-30 16-46 38-46s38 16 38 46z"/></svg></span><span><b>Daniel Serrano</b><small>Director de tecnología</small></span></div><span class="v4-btn b5 eq-c vp-inerte" aria-disabled="true" aria-label="Contactar con Daniel Serrano en Red Conectia">Contactar</span></li>
+<li><div class="eq-q"><span class="eq-f e0" aria-hidden="true"><svg class="sil" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="39" r="19"/><path d="M12 112c0-30 16-46 38-46s38 16 38 46z"/></svg></span><span><b>Elena Vidal</b><small>Desarrollo de negocio</small></span></div><span class="v4-btn b5 eq-c vp-inerte" aria-disabled="true" aria-label="Contactar con Elena Vidal en Red Conectia">Contactar</span></li>
+</ul>
+</section>
+
+<section class="p5-n p5-s nf vp-seccion" aria-labelledby="actividades">
+<div class="nf-cab"><h2 id="actividades">Actividades en las que participa</h2></div>
+<p class="vp-nota"><span class="vp-etq">Ejemplo</span>Aquí aparecerán las actividades del programa en las que participa tu empresa (mesa redonda, café, networking…) cuando se publique la agenda.</p>
+<div class="fas vp-ejemplo">
+<div class="fa g1"><svg class="ondas" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 120C90 40 200 215 410 20"/><path d="M-10 128C90 51 200 212 410 32"/><path d="M-10 136C90 62 200 209 410 44"/><path d="M-10 144C90 73 200 206 410 56"/><path d="M-10 152C90 84 200 203 410 68"/><path d="M-10 160C90 95 200 200 410 80"/><path d="M-10 168C90 106 200 197 410 92"/><path d="M-10 176C90 117 200 194 410 104"/><path d="M-10 184C90 128 200 191 410 116"/><path d="M-10 192C90 139 200 188 410 128"/><path d="M-10 200C90 150 200 185 410 140"/><path d="M-10 208C90 161 200 182 410 152"/></svg><span class="fa-dia"><b>02</b><small>Martes, marzo</small></span><span class="fa-txt"><em>Mesa redonda</em><b>El futuro de la conectividad en Europa</b><small>11:30 · Set de conferencias</small></span><span class="quien"><span class="cara"><svg class="sil" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="39" r="19"/><path d="M12 112c0-30 16-46 38-46s38 16 38 46z"/></svg></span><span class="dat"><b>Laura Martín</b><small>Directora general</small></span></span></div>
+<div class="fa g2"><svg class="ondas" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 120C90 40 200 215 410 20"/><path d="M-10 128C90 51 200 212 410 32"/><path d="M-10 136C90 62 200 209 410 44"/><path d="M-10 144C90 73 200 206 410 56"/><path d="M-10 152C90 84 200 203 410 68"/><path d="M-10 160C90 95 200 200 410 80"/><path d="M-10 168C90 106 200 197 410 92"/><path d="M-10 176C90 117 200 194 410 104"/><path d="M-10 184C90 128 200 191 410 116"/><path d="M-10 192C90 139 200 188 410 128"/><path d="M-10 200C90 150 200 185 410 140"/><path d="M-10 208C90 161 200 182 410 152"/></svg><span class="fa-dia"><b>03</b><small>Miércoles, marzo</small></span><span class="fa-txt"><em>Café</em><b>Café con inversores</b><small>09:30 · Zona de networking</small></span><span class="quien"><span class="cara"><svg class="sil" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="39" r="19"/><path d="M12 112c0-30 16-46 38-46s38 16 38 46z"/></svg></span><span class="dat"><b>Javier Ruiz</b><small>Director comercial</small></span></span></div>
+<div class="fa g3"><svg class="ondas" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 120C90 40 200 215 410 20"/><path d="M-10 128C90 51 200 212 410 32"/><path d="M-10 136C90 62 200 209 410 44"/><path d="M-10 144C90 73 200 206 410 56"/><path d="M-10 152C90 84 200 203 410 68"/><path d="M-10 160C90 95 200 200 410 80"/><path d="M-10 168C90 106 200 197 410 92"/><path d="M-10 176C90 117 200 194 410 104"/><path d="M-10 184C90 128 200 191 410 116"/><path d="M-10 192C90 139 200 188 410 128"/><path d="M-10 200C90 150 200 185 410 140"/><path d="M-10 208C90 161 200 182 410 152"/></svg><span class="fa-dia"><b>04</b><small>Jueves, marzo</small></span><span class="fa-txt"><em>Networking</em><b>Encuentro de networking</b><small>13:45 · Zona de networking</small></span><span class="quien"><span class="cara"><svg class="sil" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="39" r="19"/><path d="M12 112c0-30 16-46 38-46s38 16 38 46z"/></svg></span><span class="dat"><b>Marta Gómez</b><small>Responsable de alianzas</small></span></span></div>
+</div>
+</section>
+
+<section class="p5-n p5-s nf vp-seccion" aria-labelledby="biblio">
+<div class="nf-cab"><h2 id="biblio">Vuelve a verlo</h2></div>
+<p class="vp-nota"><span class="vp-etq">Ejemplo</span>Después del evento, aquí estarán los contenidos en los que aparece tu empresa, como el streaming de las mesas redondas.</p>
+<div class="fe4-bib vp-ejemplo">
+<a class="f grande"><span class="fe4-etq">VÍDEO · 18:24</span><span  style="padding-right:76px" ><b>Streaming de la mesa redonda</b><small>Mesa redonda · #SPAINMWC27</small></span><span class="fe4-play" aria-hidden="true">▶</span></a>
+<a class="f pod"><span class="fe4-etq">PODCAST · 25 MIN</span><span ><b>Entrevista en el Pabellón</b><small>Podcast del Pabellón</small></span></a>
+<a class="f gris"><span class="fe4-etq">VÍDEO · 4:10</span><span ><b>Visita al estand</b><small>Grabado en el estand</small></span></a>
+</div>
+</section>
+
+<section class="p5-g p5-fin fe4-cta" aria-labelledby="cta">
+<video class="p5-video" src="vista-web/gradiente.mp4" autoplay muted loop playsinline aria-hidden="true" tabindex="-1"></video>
+<div class="p5-velo" aria-hidden="true"></div>
+<canvas class="cinta" data-cinta="fin" aria-hidden="true"></canvas>
+<div class="fe4-cta-fila">
+<h2 id="cta">Pide reunión con Nébula Redes antes del MWC</h2>
+<span class="v4-btn f vp-inerte" aria-disabled="true">Contactar en Red Conectia</span>
+</div>
+</section>
+</main>
+<footer class="vp-pie"><span>Política de privacidad</span><span>Cookies</span><span>Accesibilidad</span><span>Contacto</span></footer>
+</div>
+<script src="vista-web/ficha-v5.js"></script>
+<script src="vista-web/cinta-v5.js"></script>
+<script>{
+  // Demostración: la vista previa muestra lo que se haya cambiado en la ficha de demostración (se guarda solo en este navegador).
+  let d = {};
+  try { d = JSON.parse(localStorage.getItem('demo-ficha') || '{}'); } catch (e) { d = {}; }
+  const $ = s => document.querySelector(s);
+  const h1 = $('#empresa');
+  const original = h1 ? h1.textContent : '';
+
+  if (d.nombre && d.nombre.es) {
+    const n = d.nombre.es;
+    document.title = 'Vista previa web · ' + n;
+    [h1, $('.h5i-migas li:last-child span:last-child')].forEach(e => e && (e.textContent = n));
+    [$('#datos'), $('#cta')].forEach(e => e && (e.textContent = e.textContent.replace(original, n)));
+    const logo = $('.fe4-logo img'); if (logo) logo.alt = logo.alt.replace(original, n);
+  }
+
+  const hueco = (txt, extra) => { const p = document.createElement('p'); p.className = 'vp-hueco'; if (extra) p.style.cssText = extra; p.textContent = txt; return p; };
+
+  if (d.claim) {
+    const p = h1 && h1.nextElementSibling;
+    if (p && p.tagName === 'P') {
+      if (d.claim.es) { p.className = ''; p.textContent = d.claim.es; }
+      else p.replaceWith(hueco('Aquí irá tu claim (bloque 01).'));
+    }
+  }
+
+  if (d.descripcion) {
+    const p = $('.vp-sobre-texto > p');
+    if (p) {
+      if (d.descripcion.es) { p.className = ''; p.textContent = d.descripcion.es; }
+      else p.replaceWith(hueco('Aquí irá la descripción de tu empresa (bloque 01).'));
+    }
+  }
+
+  const botones = $('.h5-btns');
+  const enlace = (url, texto) => {
+    const a = document.createElement('a');
+    a.className = 'v4-btn b5 b5-o'; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.href = /^https?:\/\//i.test(url) ? url : 'https://' + url;
+    a.append(texto + ' ');
+    const s = document.createElement('span'); s.setAttribute('aria-hidden', 'true'); s.textContent = '↗'; a.append(s);
+    return a;
+  };
+  if (botones && (d.web || d.linkedin)) {
+    const viejos = [...botones.querySelectorAll('a')];
+    const web = d.web ? d.web.es : (viejos.find(a => !/linkedin\.com/.test(a.href)) || {}).href;
+    const li = d.linkedin ? d.linkedin.es : (viejos.find(a => /linkedin\.com/.test(a.href)) || {}).href;
+    viejos.forEach(a => a.remove());
+    if (web) { let host = web; try { host = new URL(/^https?:/i.test(web) ? web : 'https://' + web).host.replace(/^www\./, ''); } catch (e) {} botones.append(enlace(web, host)); }
+    if (li) botones.append(enlace(li, 'LinkedIn'));
+  }
+
+  const familias = [['cat_industria', 'Industria / sector'], ['cat_tecnologia', 'Tecnologías'], ['cat_objetivo', 'Qué busca en el MWC']];
+  if (familias.some(([k]) => d[k])) {
+    const dl = $('.fe4-datos');
+    const actuales = {};
+    if (dl) dl.querySelectorAll('div').forEach(x => { actuales[x.querySelector('dt').textContent] = x.querySelector('dd').textContent; });
+    const filas = familias.map(([k, t]) => [t, d[k] ? d[k].join(' · ') : actuales[t]]).filter(([, v]) => v);
+    const nuevo = document.createElement('dl');
+    nuevo.className = 'fe4-datos vp-n' + filas.length;
+    filas.forEach(([t, v]) => { const w = document.createElement('div'); const a = document.createElement('dt'); a.textContent = t; const b = document.createElement('dd'); b.textContent = v; w.append(a, b); nuevo.append(w); });
+    if (dl) dl.replaceWith(nuevo);
+    else { const sec = $('#datos') && $('#datos').closest('section'); const h = sec && sec.querySelector(':scope > .vp-hueco:last-child'); if (h) h.replaceWith(nuevo); }
+    if (!filas.length) nuevo.replaceWith(hueco('Aquí irán la industria, las tecnologías y lo que buscas en el MWC (bloque 02).', 'margin-top:28px'));
+  }
+}
+</script>
+</body>
+</html>

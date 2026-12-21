@@ -1,0 +1,48 @@
+/* Ficha de empresa v5 (18 dic). Se genera con v3-fuente/v5_ficha.py */
+.nueva .h5i{min-height:0}.nueva .h5i .h5i-in{padding:104px var(--p5) 72px}
+.nueva .h5i .fe4-ids{margin-top:24px}.nueva .h5i .fe4-ids+h1{margin-top:18px;font-size:clamp(44px,5vw,76px)}
+.nueva .h5i h1+p{margin-top:10px}.nueva .h5i .h5-btns{margin-top:24px}
+.nueva .fe4-logo{height:88px;padding:0 20px}.nueva .fe4-logo img{height:68px}
+.nf.p5-s{padding-top:var(--aire);padding-bottom:var(--aire)}.nf h2{margin:0;font:600 clamp(32px,3.3vw,48px)/1.04 'Bai Jamjuree',sans-serif}
+.nf-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 30px;margin-bottom:24px}
+.nf-todo{font-size:14px;font-weight:700;color:#fff}
+.nf a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* sobre la empresa */
+.nf-sobre{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px 56px;align-items:start;margin-top:22px}.nf-sobre.con-video{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}
+.nf-sobre p{margin:0;font-size:17px;line-height:1.6}.nueva .fe4-datos{margin-top:26px}.nueva .fe4-datos div{padding:16px 20px}
+.nf-estand{display:flex;flex-direction:column;gap:14px;padding:20px 22px;border-radius:14px;background:#fff;color:#1d1d1b;text-decoration:none}
+.nf-estand b{display:block;font:600 21px/1.15 'Bai Jamjuree',sans-serif}.nf-estand small{display:block;margin-top:6px;font-size:14px;line-height:1.45}
+.nf-estand i{display:flex;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid rgba(29,29,27,.2);font:600 13px/1.4 'Open Sans',sans-serif}
+.con-video .nf-estand{margin-top:22px}
+.nf-video{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:16px;background:radial-gradient(90% 120% at 100% 100%,#f58232,transparent 60%),radial-gradient(80% 110% at 0 0,#4c2a78,transparent 65%),#c01540}
+.nf-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.nf-play{position:absolute;left:50%;top:46%;display:grid;place-items:center;width:84px;height:84px;margin:-42px;border-radius:50%;background:#fff;color:#d50037;font-size:26px;text-indent:4px}
+.nf-pie{position:absolute;left:24px;right:24px;bottom:20px}.nf-pie b{display:block;font:600 24px/1.1 'Bai Jamjuree',sans-serif}.nf-pie small{display:block;margin-top:6px;font-size:14px}
+.sil{display:block;width:100%;height:100%;fill:rgba(255,255,255,.62)}.cara img,.pila img,.eq-f img{display:block;width:100%;height:100%;object-fit:cover}
+/* actividades */
+.fas{display:grid;gap:14px}
+.fa{position:relative;display:grid;grid-template-columns:132px minmax(0,1fr) minmax(0,392px);align-items:center;gap:20px 34px;min-height:184px;box-sizing:border-box;padding:22px 34px;border-radius:18px;overflow:hidden;color:#fff;text-decoration:none}
+.fa.g1{background:radial-gradient(70% 150% at 100% 100%,#e9702c,transparent 62%),linear-gradient(110deg,#5c1f6b,#c81238 66%)}
+.fa.g2{background:radial-gradient(70% 150% at 100% 0,#c8143c,transparent 65%),linear-gradient(110deg,#16207a,#7a1c58)}
+.fa.g3{background:radial-gradient(60% 130% at 0 100%,#4c2a78,transparent 65%),linear-gradient(110deg,#a5173f,#cf5428)}
+.ondas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.ondas path{fill:none;stroke:rgba(255,255,255,.12);stroke-width:1.1;vector-effect:non-scaling-stroke}
+.fa-dia,.fa-txt,.quien{position:relative;min-width:0}.fa-dia b{display:block;font:600 88px/.86 'Bai Jamjuree',sans-serif;letter-spacing:-.04em}.fa-dia small{display:block;margin-top:12px;font-size:14px;font-weight:600;white-space:nowrap}
+.fa-txt em{font-style:normal;font-size:14px;font-weight:700}.fa-txt b{display:block;margin:8px 0 10px;max-width:17em;font:600 clamp(22px,2vw,28px)/1.15 'Bai Jamjuree',sans-serif;text-wrap:balance}.fa-txt small{font-size:15px}
+.quien{display:flex;align-items:center;gap:18px}.cara{flex:none;width:140px;height:140px;border-radius:50%;overflow:hidden;background:linear-gradient(150deg,#3a1650,#1d0d24);box-shadow:0 0 0 4px #fff;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.fa:hover .cara{transform:scale(1.05)}
+.dat{min-width:0}.dat>b{display:block;font:600 21px/1.15 'Bai Jamjuree',sans-serif}.dat small{display:block;margin-top:4px;font-size:14px;line-height:1.35}
+.pila{display:flex;align-items:center;margin-top:10px}.pila i{flex:none;width:30px;height:30px;margin-right:-7px;border-radius:50%;overflow:hidden;background:#3a1650;box-shadow:0 0 0 2px #fff}.pila small{margin:0 0 0 16px;font-size:13px}
+/* equipo */
+.eq{display:flex;gap:14px;margin:0 calc(var(--p5)*-1);padding:4px var(--p5) 14px;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--p5);scrollbar-width:none}.eq::-webkit-scrollbar{display:none}
+.eq li{flex:0 0 292px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;box-sizing:border-box;padding:20px;border-radius:16px;background:#fff;color:#1d1d1b;scroll-snap-align:start}.eq-q{display:flex;align-items:center;gap:14px}.eq-q>span:last-child{min-width:0}
+.eq .eq-c{width:100%;box-sizing:border-box;min-height:46px;background:#1d1d1b;border-color:#1d1d1b;color:#fff!important}.eq .eq-c:hover{background:#d50037;border-color:#d50037}.eq .eq-c:focus-visible{outline-color:#1d1d1b}
+.eq-fl{display:flex;gap:8px}.eq-fl[hidden]{display:none}.eq-fl button{width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:none;color:#fff;font:600 20px/1 'Open Sans',sans-serif;cursor:pointer}.eq-fl button:hover:not(:disabled){background:#fff;color:#1d1d1b}.eq-fl button:disabled{opacity:.35;cursor:default}
+.eq b{display:block;font:600 17px/1.2 'Bai Jamjuree',sans-serif}.eq small{display:block;margin-top:3px;font-size:13px;line-height:1.35;color:#5f5f5c}
+.eq-f{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;overflow:hidden;color:#fff;font:600 22px/1 'Bai Jamjuree',sans-serif}
+.e0{background:linear-gradient(140deg,#4c2a78,#b5173d)}.e1{background:linear-gradient(140deg,#d01236,#c9502a)}.e2{background:linear-gradient(140deg,#16207a,#7a1c58)}.e3{background:linear-gradient(140deg,#8c1a58,#c9482c)}
+/* vuelve a verlo y cierre */
+.nueva .fe4-bib{grid-template-columns:1.4fr 1fr 1fr}.nueva .fe4-bib a,.nueva .fe4-bib a.grande{min-height:210px;grid-row:auto}.nueva .fe4-bib a.grande b{font-size:24px}
+@media (min-width:641px){.con-video .nf-estand{flex-direction:row;align-items:center;justify-content:space-between;padding:16px 22px}.con-video .nf-estand i{padding:0;border:0;white-space:nowrap}.con-video .nf-estand small{margin-top:3px;font-size:13px}}
+@media (max-width:1000px){.nf-sobre,.nf-sobre.con-video{grid-template-columns:minmax(0,1fr)}.fa{grid-template-columns:112px minmax(0,1fr)}.quien{grid-column:2}.cara{width:104px;height:104px}.nueva .fe4-bib{grid-template-columns:1fr}.nueva .fe4-bib a,.nueva .fe4-bib a.grande{min-height:150px}}
+@media (max-width:640px){.nueva .h5i .h5i-in{padding:96px var(--p5) 56px}.nf-play{width:62px;height:62px;margin:-31px;font-size:20px;top:38%}.nf-pie{left:16px;right:16px;bottom:14px}.nf-pie b{font-size:19px}.nf-pie small{font-size:12px}
+.fa{grid-template-columns:minmax(0,1fr);padding:22px}.quien{grid-column:1}.fa-dia{display:flex;align-items:flex-end;gap:12px}.fa-dia b{font-size:68px}.dat>b{font-size:19px}.eq li{flex-basis:min(272px,80vw)}}
+@media (prefers-reduced-motion:reduce){.cara{transition:none}}

@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="css/ficha.css">
 
 </head>
-<body data-error-conexion="No se ha podido guardar. Tu texto sigue aquí: vuelve a intentarlo en unos segundos."><div id="demo-aviso" role="note" style="position:sticky;top:0;z-index:100;background:#1d1d1b;color:#fff;padding:10px 20px;font:600 14px/1.4 'Open Sans',sans-serif;text-align:center;border-bottom:3px solid #d50037">Demostración con una empresa inventada. Puedes editar los textos para ver cómo funciona, pero no se guarda nada.</div>
+<body data-error-conexion="No se ha podido guardar. Tu texto sigue aquí: vuelve a intentarlo en unos segundos."><div id="demo-aviso" role="note" style="position:sticky;top:0;z-index:100;background:#1d1d1b;color:#fff;padding:10px 20px;font:600 14px/1.4 'Open Sans',sans-serif;text-align:center;border-bottom:3px solid #d50037">Demostración con una empresa inventada. Puedes probarla entera: los cambios solo se guardan en este navegador. <button type="button" id="demo-reinicio" style="margin-left:10px;background:none;border:1px solid #fff;color:#fff;border-radius:6px;padding:4px 10px;font:inherit;cursor:pointer">Volver a empezar</button></div>
 <div id="red-error" class="red-error" role="alert" hidden></div>
 
 <div wire:key="lw-1387662729-0" wire:name="ficha-empresa" class="raiz">
@@ -41,6 +41,7 @@
                     <li>Pulsa «Validar ficha» para confirmar que la información es correcta.</li>
         </ol>
         <p>Cada campo se guarda por separado. Puedes cerrar la página y continuar más tarde en este mismo enlace. El enlace es exclusivo de tu empresa: compártelo solo con las personas que deban revisar la ficha.</p>
+                  <p class="vista-previa"><a class="btn" href="web.html" target="_blank" rel="noopener">Ver cómo quedará en la web <span aria-hidden="true">↗</span></a></p>
               </div>
     </div>
           <div class="estand">
@@ -555,6 +556,11 @@ It works with industrial clients in Spain, Portugal and Latin America.</p>
       cancelar.addEventListener('click', cerrar);
       guardar.addEventListener('click', () => {
         const datos = recoger();
+        try {
+          const g = JSON.parse(localStorage.getItem('demo-ficha') || '{}');
+          g[clave] = datos;
+          localStorage.setItem('demo-ficha', JSON.stringify(g));
+        } catch (e) {}
         cerrar();
         pintarValor(celda, c, datos);
         const btn = fila.querySelector('.acciones .btn-editar');
@@ -615,7 +621,22 @@ It works with industrial clients in Spain, Portugal and Latin America.</p>
     const flecha = cab.querySelector('svg');
     if (flecha) flecha.style.transform = 'rotate(180deg)';
   });
+
+  // Al volver a la ficha, se ven los cambios hechos antes en este navegador.
+  try {
+    const g = JSON.parse(localStorage.getItem('demo-ficha') || '{}');
+    Object.entries(g).forEach(([clave, datos]) => {
+      const fila = document.getElementById('fila-' + clave);
+      const c = CAMPOS[clave];
+      if (!fila || !c) return;
+      pintarValor(fila.children[1], c, datos);
+      marcarGuardado(fila);
+      fila.querySelector('.demo-nota') && fila.querySelector('.demo-nota').remove();
+    });
+  } catch (e) {}
 }
+
+document.getElementById('demo-reinicio').addEventListener('click', () => { try { localStorage.removeItem('demo-ficha'); } catch (e) {} location.reload(); });
 </script>
 </body>
 </html>
