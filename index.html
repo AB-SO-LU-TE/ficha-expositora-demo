@@ -38,7 +38,7 @@
         <ol>
           <li>Revisa cada campo y corrige lo que no sea exacto.</li>
           <li>Completa los campos obligatorios, marcados con un asterisco (*).</li>
-                    <li>Pulsa «Validar ficha» para confirmar que la información es correcta.</li>
+          <li>Indica en el apartado 05 si tu empresa participará en la mesa redonda que te proponemos.</li>          <li>Pulsa «Validar ficha» para confirmar que la información es correcta.</li>
         </ol>
         <p>Cada campo se guarda por separado. Puedes cerrar la página y continuar más tarde en este mismo enlace. El enlace es exclusivo de tu empresa: compártelo solo con las personas que deban revisar la ficha.</p>
                   <p class="vista-previa"><a class="btn-blanco f" href="web.html" target="_blank" rel="noopener">Ver cómo quedará en la web <span aria-hidden="true">↗</span></a></p>
@@ -57,8 +57,11 @@
     <span class="pista" aria-hidden="true"><span style="width: 39%"></span></span>
     <span class="texto" aria-live="polite">Ficha completa al 39 % · 7 de 18 campos con contenido · faltan 3 obligatorios</span>
   </div>
-      <button type="button" class="btn f" wire:click="abrirValidar">Validar ficha</button>
-  </div>
+  <div class="barra-botones">
+          <a class="btn-blanco f" href="web.html" target="_blank" rel="noopener">Ver cómo quedará en la web <span aria-hidden="true">↗</span></a>
+              <button type="button" class="btn f" wire:click="abrirValidar">Validar ficha</button>
+      </div>
+</div>
 
 <main class="pad" style="padding-top: 32px">
   
@@ -376,6 +379,62 @@ It works with industrial clients in Spain, Portugal and Latin America.</p>
               </div>
     </section>
   
+      <section class="box" id="bloque-05" aria-labelledby="bt-05" style="overflow: hidden" x-data="{ ab: true }" wire:key="bloque-05">
+  <h2 id="bt-05" style="margin: 0">
+    <button type="button" class="f bloque-cab" :aria-expanded="ab ? 'true' : 'false'" aria-controls="bc-05" x-on:click="ab = !ab">
+      <span class="n">05</span>
+      <span><span class="t">Participación en el programa</span><span class="d">El Pabellón organiza un programa de actividades abiertas al público durante los cuatro días de la feria. Te proponemos que tu empresa participe en una mesa redonda.</span></span>
+      <span></span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" :style="ab ? 'transform: rotate(180deg)' : ''"><path d="M6 9l6 6 6-6"></path></svg>
+    </button>
+  </h2>
+  <div id="bc-05" class="bloque-cuerpo" x-show="ab">
+    <div class="mesa">
+      <p class="etiq">MESA REDONDA · 45 MINUTOS</p>
+      <h3>Temática: IA en producción</h3>
+      <p class="titulo">Título provisional: De la prueba de concepto a la producción: la IA que ya trabaja</p>
+      <p class="nota">El título puede cambiar. La temática se mantendrá.</p>      <p class="horario">Os confirmaremos el día y la hora más adelante. La feria se celebra del 1 al 4 de marzo de 2027.</p>
+    </div>
+
+    <div class="consiste">
+      <h3>En qué consiste</h3>
+      <ul>
+                  <li><strong>Mesa redonda.</strong> Conversación entre varias empresas expositoras, dirigida por una moderadora, en el escenario del Pabellón. Dura 45 minutos, con público, y se emite por internet.</li>
+                  <li><strong>Pódcast.</strong> Después de la mesa, las mismas empresas graban un programa de audio de 45 minutos con la moderadora.</li>
+                  <li><strong>Entrevista.</strong> Ese mismo día grabamos una entrevista de 10 minutos con tu empresa. Podrás elegir la hora a partir del 7 de enero.</li>
+              </ul>
+      <p>Al aceptar, tu empresa participa en las tres actividades. No hace falta que nos digas todavía quién asistirá.</p>
+    </div>
+
+        
+          <form wire:submit="responder" style="padding-bottom: 16px">
+        <fieldset class="pregunta">
+          <legend>¿Participará tu empresa?</legend>
+          <div class="opciones">
+                          <label><input type="radio" name="p-participa" value="si" wire:model.live="pParticipa"> Sí, participaremos</label>
+                          <label><input type="radio" name="p-participa" value="no" wire:model.live="pParticipa"> No podremos participar</label>
+                      </div>
+        </fieldset>
+
+        
+                        <div x-data="{ n: 0 }">
+          <label class="sub-idioma" for="p-comentario">Si quieres aclarar algo o proponernos otra temática, escríbelo aquí.</label>
+          <textarea id="p-comentario" class="inp f" rows="3" maxlength="500" wire:model="pComentario" x-on:input="n = $event.target.value.length" aria-describedby="p-comentario-ayuda"></textarea>
+          <div class="pie-edicion" style="margin-top: 6px">
+            <span class="contador" id="p-comentario-ayuda">Opcional. Máximo 500 caracteres. <span x-text="n + ' / 500'"></span></span>
+          </div>
+        </div>
+        
+        <p class="ayuda" style="margin-top: 14px">Indica tu nombre y tu cargo. Nos permite saber quién ha confirmado la información.</p>
+        <div class="programa-quien">
+          <label for="p-nombre">Nombre y apellidos<input id="p-nombre" class="inp f" wire:model="pNombre" maxlength="120" autocomplete="name"></label>
+          <label for="p-cargo">Cargo<input id="p-cargo" class="inp f" wire:model="pCargo" maxlength="120" autocomplete="organization-title"></label>
+        </div>
+                                <div class="pie-edicion"><span></span><button type="submit" class="btn f" wire:loading.attr="disabled" wire:target="responder">Enviar respuesta</button></div>
+      </form>
+    
+      </div>
+</section>
     </div>
 
   
@@ -617,6 +676,24 @@ It works with industrial clients in Spain, Portugal and Latin America.</p>
       const flecha = cab.querySelector('svg');
       if (flecha) flecha.style.transform = abrir ? 'rotate(180deg)' : '';
     }
+  });
+
+  // Bloque 05: la respuesta a la mesa redonda se «envía» con un aviso.
+  document.addEventListener('submit', e => {
+    const f = e.target;
+    if (f.getAttribute('wire:submit') !== 'responder') return;
+    e.preventDefault();
+    const marcada = f.querySelector('input[name="p-participa"]:checked');
+    let n = f.querySelector('.demo-nota');
+    if (!n) { n = el('p', { class: 'demo-nota', role: 'status' }); f.appendChild(n); }
+    n.textContent = marcada
+      ? 'Respuesta enviada (en la demostración no se guarda de verdad). En la ficha real, el equipo del Pabellón la ve al momento en su panel, con quién respondió y cuándo.'
+      : 'Elige si tu empresa participará antes de enviar la respuesta.';
+  });
+  const coment = document.getElementById('p-comentario');
+  if (coment) coment.addEventListener('input', () => {
+    const c = document.querySelector('#p-comentario-ayuda span');
+    if (c) c.textContent = coment.value.length + ' / 500';
   });
 
   document.querySelectorAll('button.bloque-cab').forEach(cab => {
