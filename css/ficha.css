@@ -126,6 +126,7 @@ textarea.inp{padding:12px 14px;min-height:120px;resize:vertical;line-height:1.45
 .mesa h3{margin:10px 0 0;font:600 22px/1.2 'Bai Jamjuree',sans-serif}
 .mesa .titulo{margin:6px 0 0;font-size:16px;line-height:1.45}
 .mesa .nota{margin:6px 0 0;font-size:12px;color:#8a8a87}
+.mesa .descripcion{margin:12px 0 0;font-size:15px;line-height:1.55;color:#e6e6e3;max-width:820px}
 .mesa .horario{margin:12px 0 0;font-size:15px;font-weight:600}
 .consiste{margin:0 0 18px}
 .consiste h3{margin:0 0 8px;font:600 18px/1.2 'Bai Jamjuree',sans-serif}
